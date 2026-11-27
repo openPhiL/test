@@ -86,6 +86,9 @@
     .open { color: #b45309; }
     .legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0 16px; }
     .legend span { font-size: 14px; }
+    .mail-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 12px; }
+    select { font: inherit; padding: 6px 8px; background: white; color: var(--ink); border: 1px solid #d6d3d1; }
+    textarea { width: 100%; min-height: 480px; font: 14px/1.45 ui-monospace, Consolas, monospace; padding: 12px; border: 1px solid var(--line); color: var(--ink); background: white; }
     tr.out { background: #f5f5f4; }
     footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
     @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
@@ -140,20 +143,8 @@
   <p class="muted">Die vierte Aufgabe ist die Brücke zur Automatisierung. Zuerst löst sie ein Mensch in der Oberfläche, danach die IT über die API oder das MCP.</p>
 
   <h2>Fragen an den Anbieter</h2>
-  <p>Was im Testkonto nicht sichtbar wird, geht in dieser Fassung an jeden Anbieter der engeren Wahl. Eine Antwort aus dem Testkonto wiegt schwerer als ein Text von der Website.</p>
-  <ol>
-    <li>Wir sind der TV Neuenburg 1926 e.V., etwa 1400 Mitglieder, Abteilungen Turnen, Handball, Tennis, Schwimmen, Judo und Ski/Wandern. Schicken Sie uns den Auftragsverarbeitungsvertrag, bevor wir echte Mitglieder importieren, und nennen Sie darin, welche Daten Sie für uns verarbeiten.</li>
-    <li>In welchem Land und bei welchem Rechenzentrumsbetreiber liegen Mitglieder, SEPA-Mandate und Belege?</li>
-    <li>Was kostet das Angebot für etwa 1400 Mitglieder über vier Jahre, als eine Summe aus Lizenzen, Einrichtung, Schulung und den Gebühren der Zahlungswege? Staffelt sich der Preis nach der Mitgliederzahl oder nach einzelnen Modulen, und welche Funktionen sind nicht im Grundpreis enthalten?</li>
-    <li>Ist die API in diesem Preis enthalten? Können wir damit Mitglieder lesen und schreiben, und ist die Dokumentation ohne Anmeldung und ohne gesonderte Freischaltung lesbar?</li>
-    <li>Gibt es eine fertige Anbindung für einen KI-Assistenten, und sieht dieser Assistent nur das, was die angemeldete Rolle sehen darf?</li>
-    <li>Erzeugen Sie aus dem Mitgliederbestand die Datei für die Bestandsmeldung an den Badischen Sportbund? Eine Person in zwei Abteilungen zählt darin einmal. Wenn Sie andere Landesverbände beliefern, nennen Sie den Württembergischen Landessportbund als Beispiel.</li>
-    <li>Wie viele Werktage dauert die Übernahme unseres Bestands aus ProWinner? Wer ordnet Abteilungen, Beitragsschlüssel, Mandatsreferenzen samt Datum, offene Posten, Ehrungen, Ehrenämter, Notizen und Sonderkündigungsvermerke zu, und was geht dabei verloren?</li>
-    <li>In welchem Dateiformat erhalten wir bei Vertragsende Mitglieder, Abteilungen, Mandatsreferenzen und Belege, und innerhalb welcher Frist nach unserer Anforderung? Buchhaltungsdaten müssen wir zehn Jahre aufbewahren. Wie bleiben sie in dieser Frist lesbar?</li>
-    <li>Bilden Sie einen halben Beitrag ab, wenn jemand nach dem 30. Juni eintritt, und lässt sich eine Mahnung für ein einzelnes Mitglied sperren?</li>
-    <li>Kann ein Interessent den Mitgliedsantrag auf unserer Website ausfüllen und das SEPA-Mandat dort digital unterschreiben? Können bestehende Mitglieder Adresse und Bankverbindung selbst ändern?</li>
-    <li>Wie rechnen Sie Übungsleiterpauschalen ab, wie werden Stunden erfasst, und kann ein Übungsleiter die Anwesenheit einer Trainingsgruppe am Smartphone abhaken?</li>
-  </ol>
+  <p>Pro Anbieter eine Mail. Darin stehen nur Punkte, die auf den gesichteten Seiten fehlen, und Punkte, die der Anbieter selbst verneint. Was dort schon steht, wird nicht noch einmal gefragt. „Anderer Anbieter“ ist der ganze Katalog, für jemanden, der nicht auf dieser Liste steht. Der Text lässt sich vor dem Kopieren kürzen.</p>
+  <div id="mail-box"></div>
 
   <footer>Öffentliche Ansicht für den TV Neuenburg 1926 e.V. Gewichte bleiben in diesem Browser und werden nicht an einen Server gesendet.</footer>
 </main>
@@ -996,6 +987,179 @@ function areaBlock(area) {
   return `${intro}<div class="rank-wrap"><table><thead><tr><th>Angebot</th><th>Punkte</th>${head}</tr></thead><tbody>${body}</tbody></table></div></section>`;
 }
 
+const ASK = {
+  "sepa:glaeubiger": "Können wir unsere Gläubiger-ID hinterlegen, und steht sie in jeder erzeugten Lastschrift?",
+  "sepa:mandat": "Übernehmen Sie eine bestehende Mandatsreferenz aus ProWinner unverändert, einschließlich des Datums der Unterschrift?",
+  "sepa:eltern": "Kann der Kontoinhaber eine andere Person sein als das Mitglied, zum Beispiel ein Elternteil für ein minderjähriges Kind?",
+  "sepa:datei": "Erzeugen Sie eine PAIN.008-Datei, die unsere Hausbank einzieht, ohne dass der Beitrag über ein Konto von Ihnen läuft?",
+  "sepa:format08": "Ist die PAIN.008-Datei im Schema pain.008.001.08, und nicht nur in pain.008.001.02?",
+  "sepa:folge": "Kennzeichnen Sie die erste Lastschrift eines Mandats als Erstlastschrift und jede weitere als Folgelastschrift?",
+  "sepa:einmal": "Unterscheiden Sie eine Einmallastschrift von einer wiederkehrenden Lastschrift?",
+  "sepa:sammel": "Können wir für einen Lauf zwischen Sammelauftrag und Einzelauftrag wählen?",
+  "sepa:direkt": "Geben Sie die Lastschrift selbst an eine Bank in Deutschland, und wenn ja, an welche?",
+  "sepa:rueck": "Öffnet eine Rücklastschrift die ursprüngliche Forderung wieder, sodass sie erneut eingezogen oder anders bezahlt werden kann?",
+  "sepa:gebuehr": "Können wir auf eine Rücklastschrift eine eigene Gebühr setzen, die als offener Posten stehen bleibt?",
+  "sepa:auszug": "Importieren Sie einen Kontoauszug und ordnen die Eingänge den offenen Posten zu?",
+  "sepa:familie": "Ziehen Sie mehrere Mitglieder eines Haushalts in einer einzigen Lastschrift ein und ordnen den Betrag danach den Personen zu?",
+  "sepa:pruefung": "Können wir den Lastschriftlauf prüfen und einzelne Posten herausnehmen, bevor die Datei heruntergeladen oder an die Bank gegeben wird?",
+  "sepa:vorab": "Verschicken Sie die Vorabankündigung an die Zahler, und wie viele Tage vor dem Einzug?",
+  "sepa:rechnung": "Können einzelne Mitglieder per Rechnung und Überweisung zahlen, während der Rest per Lastschrift läuft?",
+  "sepa:dauerauftrag": "Führen Sie Mitglieder, die per Dauerauftrag zahlen, am Lastschriftlauf vorbei, und erkennen Sie den eingegangenen Dauerauftrag dem Mitglied zu?",
+  "sepa:mahnsperre": "Können wir die Mahnung für ein einzelnes Mitglied sperren, während die übrigen offenen Posten gemahnt werden?",
+  "sparten:abteilungen": "Legen wir die Abteilungen Turnen, Handball, Tennis, Schwimmen, Judo und Ski/Wandern an, und kann ein Mitglied in mehreren gleichzeitig sein?",
+  "sparten:beitraege": "Hat jede Abteilung eigene Beitragssätze, und setzt sich der Beitrag eines Mitglieds aus den Sätzen seiner Abteilungen zusammen?",
+  "sparten:familie": "Kann eine Person der Zahler für mehrere Mitglieder desselben Haushalts sein?",
+  "sparten:halb": "Zahlt ein Mitglied, das nach dem 30. Juni eintritt, nur den halben Jahresbeitrag, ohne dass wir den Betrag von Hand rechnen?",
+  "stammdaten:adress": "Speichern Sie zu jedem Mitglied Straße, Postleitzahl, Ort, Telefon und E-Mail?",
+  "stammdaten:austritt": "Führen Sie Eintrittsdatum und Austrittsdatum, und bleibt ein ausgetretenes Mitglied im Bestand, ohne im Beitragslauf zu landen?",
+  "stammdaten:ehrung": "Führen Sie Ehrungen, also Auszeichnungen und die Jahre der Mitgliedschaft?",
+  "stammdaten:funktion": "Führen Sie Vereinsfunktionen wie Vorstand, Übungsleiter und Abteilungsleiter, unabhängig von der Abteilung?",
+  "bestand:verband": "Erzeugen Sie die Bestandsmeldung für den Badischen Sportbund so, dass eine Person in zwei Abteilungen nur einmal zählt? Wenn Sie einen anderen Landesverband beliefern, nennen Sie uns den Württembergischen Landessportbund als Vergleich.",
+  "uebungsleiter:pauschale": "Rechnen Sie die Übungsleiterpauschale ab, und welche Grenze und welchen Zeitraum legen Sie dabei zugrunde?",
+  "uebungsleiter:zeit": "Erfassen Übungsleiter ihre Stunden in der Software, und wer gibt sie frei?",
+  "uebungsleiter:kurse": "Legen wir Kurse mit Termin, Leiter, Teilnehmerzahl und Beitrag an?",
+  "uebungsleiter:halle": "Belegen wir Hallen und Plätze in einem Kalender, und verhindert die Software eine Doppelbelegung?",
+  "uebungsleiter:gruppen": "Hängen Trainingsgruppen an einer Abteilung, mit eigenem Leiter und eigener Mitgliederliste?",
+  "kommunikation:brief": "Erzeugen Sie einen Serienbrief an eine gefilterte Mitgliedergruppe, als PDF oder als Word-Datei?",
+  "kommunikation:email": "Verschicken Sie aus dem Programm eine E-Mail an eine einzelne Person, an eine Abteilung oder an alle Mitglieder mit hinterlegter Adresse?",
+  "antrag:antrag": "Kann ein Interessent den Mitgliedsantrag auf unserer eigenen Website ausfüllen, und landet der Antrag zur Freigabe bei uns, bevor die Person Mitglied wird?",
+  "antrag:signatur": "Unterschreibt der Antragsteller das SEPA-Mandat in diesem Formular digital, und speichern Sie dabei Referenz und Zeitpunkt?",
+  "antrag:selbst": "Kann ein bestehendes Mitglied Adresse und Bankverbindung selbst ändern, und sehen wir die Änderung, bevor sie übernommen wird?",
+  "listen:mitglieder": "Gibt es eine Mitgliederliste, filterbar nach Abteilung, Status und Beitragsart, als Ansicht und als Datei?",
+  "listen:ehrung": "Gibt es eine Liste der langjährigen Mitglieder für die Ehrung, nach Eintrittsjahr oder nach Mitgliedsjahren?",
+  "listen:geburtstag": "Gibt es eine Liste der runden Geburtstage für ein gewähltes Jahr?",
+  "listen:statistik": "Gibt es die Altersstruktur und den Verlauf der Mitgliederzahl über die Jahre?",
+  "rollen:rollen": "Legen wir eigene Rollen an, zum Beispiel nur Kasse, nur eine Abteilung oder nur Lesen?",
+  "rollen:sparte": "Sieht und bearbeitet ein Abteilungsleiter nur die Mitglieder seiner Abteilung?",
+  "rollen:portal": "Pflegt ein Mitglied die eigenen Daten in einem Portal, ohne die übrigen Mitglieder zu sehen?",
+  "rollen:lesen": "Können wir einen API-Schlüssel ausstellen, der Mitglieder nur lesen und nichts schreiben darf?",
+  "deutsch:oberflaeche": "Ist die Oberfläche, in der Kasse und Geschäftsstelle täglich arbeiten, deutsch?",
+  "deutsch:hilfe": "Ist das Handbuch zu Lastschrift, Beitrag und Bestandsmeldung deutsch?",
+  "browser:browser": "Läuft die Verwaltung im aktuellen Browser, ohne Installation auf unseren Rechnern?",
+  "browser:gleichzeitig": "Können Kasse, Geschäftsstelle und eine Abteilungsleitung gleichzeitig im selben Bestand arbeiten?",
+  "browser:app": "Gibt es eine App für iPhone und Android, und welche dieser Aufgaben geht darin: Anwesenheit, eigene Daten, Kursbuchung?",
+  "browser:anwesenheit": "Hakt ein Übungsleiter die Anwesenheit einer Trainingsgruppe am eigenen Smartphone ab?",
+  "browser:buchung": "Bucht ein Mitglied einen Kurs oder einen Platz online, und sieht die Geschäftsstelle die Buchung, ohne sie nachzutragen?",
+  "browser:karte": "Kann diese Buchung per PayPal oder Kreditkarte bezahlt werden, und kommt der Betrag auf unserem Konto an?",
+  "preis:staffel": "Was kostet die Software für etwa 1400 Mitglieder über vier Jahre, und staffelt sich der Preis nach der Mitgliederzahl?",
+  "preis:modul": "Welche der in dieser Mail genannten Funktionen sind einzelne Module mit eigenem Preis?",
+  "preis:inklusive": "Welche dieser Funktionen sind im Grundpreis enthalten, und welche einmaligen Kosten entstehen für Einrichtung, Schulung und die Übernahme aus ProWinner?",
+  "migration:historie": "Übernehmen Sie aus ProWinner die Personen mit Eintritt, Austritt und den Abteilungen, und was geht bei dieser Übernahme verloren?",
+  "migration:mandat": "Übernehmen Sie Mandatsreferenz, Datum der Unterschrift und die Art des Mandats aus ProWinner?",
+  "migration:posten": "Übernehmen Sie offene Beitragsposten, sodass wir nach dem Wechsel dieselben Forderungen mahnen können?",
+  "migration:notiz": "Übernehmen Sie Notizen, Ehrungen, Ehrenämter und Vermerke zur Sonderkündigung?",
+  "datenschutz:standort": "In welchem Land liegen Mitglieder, SEPA-Mandate und Belege?",
+  "datenschutz:betreiber": "Welches Unternehmen betreibt das Rechenzentrum, und ist das im Auftragsverarbeitungsvertrag genannt?",
+  "ausstieg:mitglieder": "In welchem Dateiformat bekommen wir bei Vertragsende die Mitgliederliste mit Abteilungen, und innerhalb welcher Frist nach unserer Anforderung?",
+  "ausstieg:buchhaltung": "In welchem Format bekommen wir die Buchhaltung, und wie bleibt sie für die zehnjährige Aufbewahrung lesbar?",
+  "ausstieg:api": "Können wir die Mitglieder zum Ausstieg über die API vollständig lesen, falls die Exportdatei nicht reicht?",
+  "ausstieg:anhaenge": "Sind Belege und Anhänge in diesem Export enthalten oder einzeln abrufbar?",
+  "schnittstelle:doku": "Ist die API-Dokumentation ohne Kundenlogin lesbar? Bitte schicken Sie den Link.",
+  "schnittstelle:lesen": "Können wir über die API die Mitgliederliste lesen, gefiltert nach Abteilung und nach offenen Beiträgen?",
+  "schnittstelle:schreiben": "Können wir über die API ein Mitglied anlegen und eine Adresse ändern?",
+  "schnittstelle:webhooks": "Schickt die Software einen Webhook, wenn ein Mitglied eintritt, austritt oder ein Beitrag offen bleibt?",
+  "schnittstelle:spec": "Gibt es eine OpenAPI-Spezifikation, und unter welcher Adresse?",
+  "schnittstelle:mcp": "Gibt es eine fertige Anbindung für einen KI-Assistenten, und sieht dieser nur das, was die angemeldete Rolle sehen darf?",
+  "schnittstelle:nocode": "Gibt es eine fertige Verbindung zu n8n, Zapier oder einem WordPress-Plugin?",
+  "schnittstelle:rechte": "Lässt sich ein API-Schlüssel auf Lesen oder auf eine Abteilung beschränken?",
+  "schnittstelle:sandbox": "Gibt es eine Testumgebung mit eigenen Schlüsseln, getrennt von den echten Mitgliedern?",
+  "support:deutsch": "Antworten Sie auf Deutsch?",
+  "support:telefon": "Unter welcher Nummer und zu welchen Uhrzeiten erreichen wir jemanden, der die Software kennt?",
+  "support:zeiten": "Zu welchen Uhrzeiten ist der Support an Werktagen erreichbar?",
+  "support:mail": "An welche Adresse geht eine Supportanfrage, wenn wir Kunden sind, und was kostet eine Anfrage?",
+  "support:hilfe": "Unter welcher Adresse steht das öffentliche Handbuch?",
+  "support:antwort": "Innerhalb welcher Frist antworten Sie auf eine E-Mail an Werktagen?",
+  "support:schulung": "Was kostet eine Einführung für Kasse und Geschäftsstelle, und machen Sie die an unseren Daten oder an einem Beispielverein?"
+};
+const CONTACTS = {
+  ledenboek: { email: "info@ledenboek.nl", note: "Kontakt auf ledenboek.nl. Die Antwort kommt nach deren Angabe meist innerhalb eines Werktags. Stand 27. November 2026." },
+  orgo: { email: "contact@orgo.space", note: "Kontaktseite von Orgo. Das Formular nennt diese Adresse, wenn der Versand fehlschlägt. Die Seite ist englisch. Stand 27. November 2026." },
+  easyverein: { email: "vertrieb@easyverein.com", note: "Vertrieb auf der Supportseite von easyVerein. Für bestehende Kunden nennen sie support@easyverein.com. Stand 27. November 2026." },
+  webling: { email: "support@webling.ch", note: "Kontakt und Impressum der uSystems GmbH. Telefonischen Support bieten sie nach eigener Angabe derzeit nicht an. Stand 27. November 2026." },
+  campai: { email: "contact@campai.com", note: "Impressum und Kontaktseite der campai GmbH. Die App nennt zusätzlich support@campai.com. Stand 27. November 2026." },
+  digitalmembers: { email: "hello@digitalmembers.ch", note: "Kontaktseite von DigitalMembers, Truecode Engineering GmbH. Stand 27. November 2026." },
+  sewobe: { email: "info@sewobe.de", note: "Datenschutzerklärung der SEWOBE AG. Die Kontaktseite schreibt info@sewobe.com, der Play-Store-Eintrag des Serviceportals support@sewobe.de. E-Mails leiten sie nach eigener Angabe ins Serviceportal weiter. Stand 27. November 2026." },
+  vereinonline: { email: "fuessl@grith-ag.de", note: "Auf dem Flyer von VereinOnline als Kontakt genannt. Die AGB nennen info@grith-ag.de, GRITH AG. Stand 27. November 2026." },
+  kurabu: { email: "info@kurabu.com", note: "Kontaktseite und AGB der Kurabu GmbH. Das Impressum nennt zusätzlich management@kurabu.com. Stand 27. November 2026." },
+  bundaris: { email: "info@bundaris.de", note: "Impressum und Hilfeseite von Bundaris. Stand 27. November 2026." },
+  clubway: { email: "sales@clubway.de", note: "Kontaktseite, Verkauf. Der Support ist support@clubway.de. Stand 27. November 2026." },
+  vereinscloud: { email: "info@cadaiungo.de", note: "Impressum der cadaiungo VereinsCloud, cadaconcepts GbR. Stand 27. November 2026." },
+  vereinster: { email: "hallo@vereinster.de", note: "Kontaktseite von vereinster. Stand 27. November 2026." },
+  meinverein: { email: "info@meinverein.de", note: "Buhl nennt diese Adresse für Fragen zu WISO MeinVerein. Stand 27. November 2026." },
+  clubdesk: { email: "info@clubdesk.com", note: "Impressum und Kontakt der reeweb ag. Support für Kunden ist support@clubdesk.com. Stand 27. November 2026." },
+  sportmember: { email: "info@sportmember.de", note: "Impressum von SportMember.de, Holdsport.dk ApS. Stand 27. November 2026." },
+  netxp: { email: "info@netxp-verein.de", note: "Impressum auf netxp-verein.de. Stand 27. November 2026." },
+  andere: { email: "", note: "Für einen Anbieter, der nicht auf dieser Liste steht. Die Adresse setzen Sie selbst ein." }
+};
+let mailOffer = "andere";
+function offerLabel(offerId) {
+  if (offerId === "andere") return "Ihre Vereinssoftware";
+  const found = OFFERS.find((offer) => offer[0] === offerId);
+  return found ? found[1] : offerId;
+}
+function mailText(offerId) {
+  const contact = CONTACTS[offerId];
+  const sections = [];
+  let asked = 0;
+  let skipped = 0;
+  let number = 1;
+  AREAS.forEach((area) => {
+    const lines = [];
+    area.features.forEach((feature) => {
+      const question = ASK[area.id + ":" + feature[0]];
+      if (!question) return;
+      let line = number + ". " + question;
+      if (offerId !== "andere") {
+        const state = cellState(area, offerId, feature[0]);
+        if (state === "yes") {
+          skipped += 1;
+          return;
+        }
+        const tag = state === "no" ? "[auf Ihren Seiten verneint] " : "[auf Ihren Seiten nicht gefunden] ";
+        line = number + ". " + tag + question;
+      }
+      lines.push(line);
+      number += 1;
+      asked += 1;
+    });
+    if (lines.length) sections.push(area.title + "\n" + lines.join("\n"));
+  });
+  const to = contact.email || "(Adresse einsetzen)";
+  const subject = "TV Neuenburg 1926 e.V., etwa 1400 Mitglieder: Fragen zu " + offerLabel(offerId);
+  const intro = offerId === "andere"
+    ? "Bitte beantworten Sie jeden Punkt mit ja oder nein und einem Satz, wie es bei Ihnen geht."
+    : "Wir haben Ihre öffentlichen Seiten gelesen. Unten stehen nur die Punkte, die dort nicht stehen, und die Punkte, die Sie verneinen. Bitte antworten Sie je Punkt mit ja oder nein und einem Satz zum Weg.";
+  const full = [
+    "An: " + to,
+    "Betreff: " + subject,
+    "",
+    "Guten Tag,",
+    "",
+    "wir sind der TV Neuenburg 1926 e.V. in Neuenburg am Rhein. Wir haben etwa 1400 Mitglieder in den Abteilungen Turnen, Handball, Tennis, Schwimmen, Judo und Ski/Wandern und melden den Bestand an den Badischen Sportbund. Der Bestand liegt heute in ProWinner. Wir suchen eine Software, die im Browser läuft.",
+    "",
+    intro + " Den Auftragsverarbeitungsvertrag schicken Sie uns bitte mit der Antwort, bevor wir echte Mitgliederdaten importieren.",
+    "",
+    sections.join("\n\n"),
+    "",
+    "Mit freundlichen Grüßen",
+    "TV Neuenburg 1926 e.V."
+  ].join("\n");
+  return { full, asked, skipped };
+}
+function renderMail() {
+  const contact = CONTACTS[mailOffer];
+  const mail = mailText(mailOffer);
+  const options = [["andere", "Anderer Anbieter"]].concat(OFFERS).map(([id, name]) =>
+    `<option value="${id}"${id === mailOffer ? " selected" : ""}>${escapeHtml(name)}</option>`
+  ).join("");
+  const address = contact.email
+    ? `<a href="mailto:${escapeHtml(contact.email)}">${escapeHtml(contact.email)}</a>`
+    : "keine Adresse hinterlegt, im Text oben einsetzen";
+  const box = document.getElementById("mail-box");
+  if (!box) return;
+  box.innerHTML = `<div class="card"><div class="mail-actions"><label>Anbieter <select id="mail-offer">${options}</select></label><button type="button" id="mail-copy">Text kopieren</button></div><p>${address}</p><p class="muted">${escapeHtml(contact.note)} ${mail.asked} Fragen in dieser Mail${mail.skipped ? `, ${mail.skipped} Punkte sind schon belegt und werden nicht gefragt` : ""}.</p><textarea id="mail-body">${escapeHtml(mail.full)}</textarea></div>`;
+}
+
 function render() {
   const sum = AREAS.reduce((total, area) => total + weights[area.id], 0);
   const result = overall();
@@ -1045,13 +1209,27 @@ document.body.addEventListener("change", (event) => {
 document.body.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button) return;
-  if (button.dataset.area) {
-    const next = weights[button.dataset.area] + Number(button.dataset.delta);
-    weights = Object.assign({}, weights, { [button.dataset.area]: Math.max(0, Math.min(100, next)) });
+  if (button.id === "mail-copy") {
+    const text = document.getElementById("mail-body").value;
+    navigator.clipboard.writeText(text).then(() => {
+      button.textContent = "Kopiert";
+    }).catch(() => {
+      button.textContent = "Bitte im Feld markieren";
+    });
+    return;
   }
+  if (!button.dataset.area) return;
+  const next = weights[button.dataset.area] + Number(button.dataset.delta);
+  weights = Object.assign({}, weights, { [button.dataset.area]: Math.max(0, Math.min(100, next)) });
   render();
 });
+document.body.addEventListener("change", (event) => {
+  if (event.target.id !== "mail-offer") return;
+  mailOffer = event.target.value;
+  renderMail();
+});
 render();
+renderMail();
 
 </script>
 </body>
