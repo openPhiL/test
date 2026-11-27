@@ -81,8 +81,11 @@
     .rank-wrap th, .rank-wrap td { font-size: 13px; text-align: center; white-space: nowrap; }
     .rank-wrap td:first-child, .rank-wrap th:first-child { text-align: left; position: sticky; left: 0; background: #fff; }
     .rank-wrap tr.zero td { color: var(--muted); }
-    .yes { color: #166534; }
-    .no { color: #a8a29e; }
+    .yes { color: #166534; font-weight: 650; }
+    .no { color: #9f1239; font-weight: 650; }
+    .open { color: #b45309; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0 16px; }
+    .legend span { font-size: 14px; }
     tr.out { background: #f5f5f4; }
     footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
     @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
@@ -104,7 +107,8 @@
   </div>
 
   <h2>Erster Schritt: Ranglisten</h2>
-  <p>„Nicht belegt“ heißt hier nicht „kann das Programm das nicht“. Es fehlt dann dieser eine Punkt, bis ein Testkonto das Gegenteil zeigt.</p>
+  <p>Drei Angaben in den Tabellen. Nur „ja“ gibt einen Punkt. „Offen“ ist kein Nein: dazu steht auf den gesichteten Seiten nichts, ein Testkonto kann es noch zeigen.</p>
+  <p class="legend"><span class="yes">ja</span> auf den öffentlichen Seiten beschrieben <span class="no">nein</span> der Anbieter beschreibt, dass es das nicht gibt <span class="open">offen</span> auf den gesichteten Seiten nicht gefunden</p>
   <div class="role-jump">
     <a href="#liste-kasse">Kasse</a>
     <a href="#liste-geschaeft">Geschäftsstelle</a>
@@ -217,6 +221,11 @@ const AREAS = [
       rechnung: ["easyverein", "webling", "campai", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "meinverein", "clubdesk", "netxp"],
       dauerauftrag: [],
       mahnsperre: []
+    },
+    no: {
+      folge: ["vereinonline"],
+      datei: ["meinverein"],
+      rueck: ["webling"]
     },
     notes: {
       "bundaris:glaeubiger": "pain.008 setzt die Gläubiger-ID voraus. Ein eigenes Eingabefeld ist auf der Funktionsseite nicht beschrieben.",
@@ -475,6 +484,9 @@ const AREAS = [
       portal: ["webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
       lesen: ["ledenboek", "orgo", "easyverein", "digitalmembers", "kurabu", "clubway"]
     },
+    no: {
+      lesen: ["campai"]
+    },
     notes: {
       "easyverein:sparte": "In der Dachverbandslösung sehen Abteilungsverwalter die anderen Abteilungen nicht. Jede Abteilung braucht eine eigene Lizenz.",
       "sewobe:sparte": "Bei der Zuordnung einer Abteilung werden Adressrechte mit vergeben.",
@@ -534,6 +546,9 @@ const AREAS = [
       anwesenheit: ["sewobe", "clubway", "sportmember"],
       buchung: ["campai", "clubway", "vereinonline", "vereinscloud", "sportmember"],
       karte: ["sportmember", "orgo"]
+    },
+    no: {
+      app: ["webling"]
     },
     notes: {
       "webling:app": "Webling nennt die Arbeit im Browser und ausdrücklich keine eigene App.",
@@ -653,6 +668,9 @@ const AREAS = [
       api: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "vereinonline", "clubway", "sportmember", "netxp"],
       anhaenge: ["ledenboek", "webling", "campai", "digitalmembers", "kurabu"]
     },
+    no: {
+      api: ["meinverein"]
+    },
     notes: {
       "ledenboek:mitglieder": "Eine Sicherungsdatei des ganzen Vereins, inklusive Anhänge.",
       "ledenboek:buchhaltung": "Die Buchhaltung kommt als XAF heraus, das niederländische Audit-Format.",
@@ -717,6 +735,17 @@ const AREAS = [
       rechte: ["ledenboek", "orgo", "easyverein", "digitalmembers", "vereinonline", "kurabu", "clubway"],
       sandbox: ["ledenboek", "webling"]
     },
+    no: {
+      doku: ["meinverein"],
+      lesen: ["meinverein"],
+      schreiben: ["meinverein"],
+      webhooks: ["meinverein"],
+      spec: ["meinverein"],
+      mcp: ["meinverein"],
+      nocode: ["meinverein"],
+      rechte: ["meinverein", "campai"],
+      sandbox: ["meinverein"]
+    },
     notes: {
       "sewobe:doku": "Eine REST-API ist beschrieben. Die Endpoint-Liste gibt es nur auf Anfrage beim Anbieter.",
       "sewobe:lesen": "Beschrieben ist das Auslesen mitgliedsbezogener Daten für Portale und Apps.",
@@ -775,6 +804,9 @@ const AREAS = [
       hilfe: ["easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "clubdesk", "sportmember", "netxp"],
       antwort: ["easyverein", "kurabu", "bundaris", "ledenboek", "netxp"],
       schulung: ["sewobe", "ledenboek", "netxp"]
+    },
+    no: {
+      telefon: ["webling"]
     },
     notes: {
       "orgo:deutsch": "Deutsche Produktseiten sind vorhanden. Das Kontaktformular und die Adresse contact@orgo.space stehen auf einer englischen Seite.",
@@ -867,6 +899,14 @@ function selectedFeatures(area) {
 function hasFeature(area, offerId, featureId) {
   return area.yes[featureId].includes(offerId);
 }
+function deniesFeature(area, offerId, featureId) {
+  return Boolean(area.no && area.no[featureId] && area.no[featureId].includes(offerId));
+}
+function cellState(area, offerId, featureId) {
+  if (hasFeature(area, offerId, featureId)) return "yes";
+  if (deniesFeature(area, offerId, featureId)) return "no";
+  return "open";
+}
 function points(area, offerId) {
   return selectedFeatures(area).filter((feature) => hasFeature(area, offerId, feature[0])).length;
 }
@@ -936,14 +976,20 @@ function areaBlock(area) {
   }).join("");
   const weight = weights[area.id];
   const weightRow = `<div class="weights"><span>Gewicht</span><button type="button" data-area="${area.id}" data-delta="-5" ${weight <= 0 ? "disabled" : ""}>−5</button><b>${weight}</b><button type="button" data-area="${area.id}" data-delta="5" ${weight >= 100 ? "disabled" : ""}>+5</button></div>`;
-  const intro = `<section class="ko"><h3>${escapeHtml(area.title)} <span class="muted">${selected.length} von ${area.features.length} Merkmalen</span></h3>${weightRow}<p class="muted">Angehakt zählt mit. Ja und nein stammen von den öffentlichen Seiten, Stand 16. Oktober 2026.</p>${toggles}`;
+  const intro = `<section class="ko"><h3>${escapeHtml(area.title)} <span class="muted">${selected.length} von ${area.features.length} Merkmalen</span></h3>${weightRow}<p class="muted">Angehakt zählt mit. Punkte gibt nur „ja“. „Offen“ ist auf den gesichteten Seiten nicht gefunden.</p>${toggles}`;
   if (!selected.length) return `${intro}<p class="muted">Kein Merkmal angehakt. Die Rangliste erscheint, sobald mindestens eines an ist.</p></section>`;
   const head = selected.map((feature) => `<th title="${escapeHtml(feature[1])}">${escapeHtml(feature[1])}</th>`).join("");
   const body = ranked(area).map((offer) => {
     const cells = selected.map((feature) => {
-      const on = hasFeature(area, offer.id, feature[0]);
-      const note = area.notes[offer.id + ":" + feature[0]] || (on ? "Auf den gesichteten Anbieterseiten belegt." : "Auf den gesichteten Anbieterseiten nicht belegt.");
-      return `<td class="${on ? "yes" : "no"}" title="${escapeHtml(note)}">${on ? "ja" : "nein"}</td>`;
+      const state = cellState(area, offer.id, feature[0]);
+      const label = state === "yes" ? "ja" : state === "no" ? "nein" : "offen";
+      const fallback = state === "yes"
+        ? "Auf den gesichteten Anbieterseiten beschrieben."
+        : state === "no"
+          ? "Der Anbieter beschreibt, dass es das nicht gibt."
+          : "Auf den gesichteten Seiten nicht gefunden. Das ist kein Beleg, dass die Funktion fehlt.";
+      const note = area.notes[offer.id + ":" + feature[0]] || fallback;
+      return `<td class="${state === "yes" ? "yes" : state === "no" ? "no" : "open"}" title="${escapeHtml(note)}">${label}</td>`;
     }).join("");
     return `<tr class="${offer.points ? "stay" : "zero"}"><td>${offer.place}. ${escapeHtml(offer.name)}</td><td>${offer.points} von ${selected.length}</td>${cells}</tr>`;
   }).join("");
