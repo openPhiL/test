@@ -100,7 +100,7 @@
 
   <div class="note">
     <strong>Erster Schritt sind die Ranglisten.</strong>
-    Kasse, Geschäftsstelle und IT haken an, was sie wollen, und geben jedem Block ein Gewicht. Die Gesamtliste zählt diese Gewichte zusammen. Abgewähltes zählt nicht mit. Niemand fällt heraus. Alle siebzehn geprüften Angebote stehen in jeder Rangliste. Schnittstellen zählen im Block API und Automatisierung. Stand der Belege: 16. Oktober 2026, öffentliche Anbieterangaben, noch ohne eigenes Testkonto.
+    Kasse, Geschäftsstelle und IT haken an, was sie wollen, und geben jedem Block ein Gewicht. Die Gesamtliste zählt diese Gewichte zusammen. Abgewähltes zählt nicht mit. Niemand fällt heraus. Alle siebzehn geprüften Angebote stehen in jeder Rangliste. Die Blöcke folgen der Liste der notwendigen Funktionen, Stand 27. November 2026. Die Bestandsmeldung an den Verband ist darin der schwerste Block. Belege der einzelnen Zellen: 16. Oktober 2026, ergänzt am 27. November 2026, öffentliche Anbieterangaben, noch ohne eigenes Testkonto.
   </div>
 
   <h2>Erster Schritt: Ranglisten</h2>
@@ -129,6 +129,8 @@
       <tr><td>Lastschrift</td><td>SEPA-Datei für ein Quartal, eine Rücklastschrift, eine Mahnung</td><td>Kasse</td><td>30 Min.</td></tr>
       <tr><td>Auskunft</td><td>Wer ist dieses Jahr zur Abteilung Handball gekommen und hat noch nicht gezahlt</td><td>Abteilungsleitung, danach IT per API</td><td>10 Min.</td></tr>
       <tr><td>Meldung und Ausstieg</td><td>Datei für den Badischen Sportbund und ein kompletter Export</td><td>Geschäftsstelle und IT</td><td>30 Min.</td></tr>
+      <tr><td>Listen</td><td>Mitgliederliste, Ehrungsliste langjähriger Mitglieder, runde Geburtstage, Altersstruktur</td><td>Geschäftsstelle</td><td>20 Min.</td></tr>
+      <tr><td>Training</td><td>Ein Übungsleiter hakt die Anwesenheit am Smartphone ab</td><td>Abteilungsleitung</td><td>10 Min.</td></tr>
     </tbody>
   </table>
   <p class="muted">Die vierte Aufgabe ist die Brücke zur Automatisierung. Zuerst löst sie ein Mensch in der Oberfläche, danach die IT über die API oder das MCP.</p>
@@ -138,12 +140,15 @@
   <ol>
     <li>Wir sind der TV Neuenburg 1926 e.V., etwa 1400 Mitglieder, Abteilungen Turnen, Handball, Tennis, Schwimmen, Judo und Ski/Wandern. Schicken Sie uns den Auftragsverarbeitungsvertrag, bevor wir echte Mitglieder importieren, und nennen Sie darin, welche Daten Sie für uns verarbeiten.</li>
     <li>In welchem Land und bei welchem Rechenzentrumsbetreiber liegen Mitglieder, SEPA-Mandate und Belege?</li>
-    <li>Was kostet das Angebot für etwa 1400 Mitglieder über vier Jahre, als eine Summe aus Lizenzen, Einrichtung, Schulung und den Gebühren der Zahlungswege?</li>
+    <li>Was kostet das Angebot für etwa 1400 Mitglieder über vier Jahre, als eine Summe aus Lizenzen, Einrichtung, Schulung und den Gebühren der Zahlungswege? Staffelt sich der Preis nach der Mitgliederzahl oder nach einzelnen Modulen, und welche Funktionen sind nicht im Grundpreis enthalten?</li>
     <li>Ist die API in diesem Preis enthalten? Können wir damit Mitglieder lesen und schreiben, und ist die Dokumentation ohne Anmeldung und ohne gesonderte Freischaltung lesbar?</li>
     <li>Gibt es eine fertige Anbindung für einen KI-Assistenten, und sieht dieser Assistent nur das, was die angemeldete Rolle sehen darf?</li>
-    <li>Erzeugen Sie aus dem Mitgliederbestand die Datei für die Bestandsmeldung an den Badischen Sportbund, und zählt eine Person in zwei Abteilungen in dieser Meldung einmal?</li>
-    <li>Wie viele Werktage dauert die Übernahme unseres Bestands aus ProWinner, und wer ordnet dabei Abteilungen, Beitragssätze und Mandatsreferenzen zu?</li>
-    <li>In welchem Dateiformat erhalten wir bei Vertragsende Mitglieder, Abteilungen, Mandatsreferenzen und Belege, und innerhalb welcher Frist nach unserer Anforderung?</li>
+    <li>Erzeugen Sie aus dem Mitgliederbestand die Datei für die Bestandsmeldung an den Badischen Sportbund? Eine Person in zwei Abteilungen zählt darin einmal. Wenn Sie andere Landesverbände beliefern, nennen Sie den Württembergischen Landessportbund als Beispiel.</li>
+    <li>Wie viele Werktage dauert die Übernahme unseres Bestands aus ProWinner? Wer ordnet Abteilungen, Beitragsschlüssel, Mandatsreferenzen samt Datum, offene Posten, Ehrungen, Ehrenämter, Notizen und Sonderkündigungsvermerke zu, und was geht dabei verloren?</li>
+    <li>In welchem Dateiformat erhalten wir bei Vertragsende Mitglieder, Abteilungen, Mandatsreferenzen und Belege, und innerhalb welcher Frist nach unserer Anforderung? Buchhaltungsdaten müssen wir zehn Jahre aufbewahren. Wie bleiben sie in dieser Frist lesbar?</li>
+    <li>Bilden Sie einen halben Beitrag ab, wenn jemand nach dem 30. Juni eintritt, und lässt sich eine Mahnung für ein einzelnes Mitglied sperren?</li>
+    <li>Kann ein Interessent den Mitgliedsantrag auf unserer Website ausfüllen und das SEPA-Mandat dort digital unterschreiben? Können bestehende Mitglieder Adresse und Bankverbindung selbst ändern?</li>
+    <li>Wie rechnen Sie Übungsleiterpauschalen ab, wie werden Stunden erfasst, und kann ein Übungsleiter die Anwesenheit einer Trainingsgruppe am Smartphone abhaken?</li>
   </ol>
 
   <footer>Öffentliche Ansicht für den TV Neuenburg 1926 e.V. Gewichte bleiben in diesem Browser und werden nicht an einen Server gesendet.</footer>
@@ -188,7 +193,10 @@ const AREAS = [
       ["auszug", "Kontoauszug zuordnen"],
       ["familie", "Eine Lastschrift, mehrere Personen"],
       ["pruefung", "Prüfung vor dem Download"],
-      ["vorab", "Vorabankündigung"]
+      ["vorab", "Vorabankündigung"],
+      ["rechnung", "Rechnung als Zahlart"],
+      ["dauerauftrag", "Dauerauftrag"],
+      ["mahnsperre", "Mahnsperre"]
     ],
     yes: {
       glaeubiger: ["easyverein", "webling", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinster", "clubdesk", "netxp"],
@@ -205,7 +213,10 @@ const AREAS = [
       auszug: ["webling", "bundaris", "sewobe", "kurabu", "ledenboek", "vereinonline", "clubway", "meinverein", "clubdesk", "netxp"],
       familie: ["bundaris"],
       pruefung: ["bundaris", "sewobe"],
-      vorab: ["bundaris", "vereinonline", "meinverein"]
+      vorab: ["bundaris", "vereinonline", "meinverein"],
+      rechnung: ["easyverein", "webling", "campai", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "meinverein", "clubdesk", "netxp"],
+      dauerauftrag: [],
+      mahnsperre: []
     },
     notes: {
       "bundaris:glaeubiger": "pain.008 setzt die Gläubiger-ID voraus. Ein eigenes Eingabefeld ist auf der Funktionsseite nicht beschrieben.",
@@ -231,6 +242,10 @@ const AREAS = [
       "sportmember:datei": "SEPA-Lastschrift im Euro-Raum ist beschrieben. Eine PAIN.008-Datei, eine Gläubiger-ID und eine Mandatsreferenz sind nicht genannt.",
       "sportmember:einmal": "Die Hilfe nennt einmalige Beiträge, feste Beiträge und Monatsbeiträge.",
       "sportmember:mandat": "SportMember erstellt das SEPA-Lastschriftmandat. Eine Mandatsreferenz als Feld ist nicht genannt.",
+      "bundaris:rechnung": "Der Beitragslauf erzeugt Rechnungen und die SEPA-Datei.",
+      "meinverein:rechnung": "Zahlungsarten sind SEPA-Lastschrift, Rechnung oder ein anderes Mitglied.",
+      "netxp:mahnsperre": "Ein Mahnwesen ist beschrieben. Eine Sperre für ein einzelnes Mitglied ist nicht genannt.",
+      "easyverein:mahnsperre": "Ein Mahnwesen ist beschrieben. Eine Sperre für ein einzelnes Mitglied ist nicht genannt.",
       "netxp:glaeubiger": "Die Gläubiger-ID liegt in den Vereinsdaten und kann je Konto abweichen, zum Beispiel für eine Abteilung.",
       "netxp:mandat": "Die Mandatsreferenz ist die interne Mitglieds-ID. Sie lässt sich selbst vergeben oder von der Automatik setzen.",
       "netxp:eltern": "Zahler kann ein anderes Mitglied sein, auch ein Nichtmitglied wie der Großvater oder ein Träger.",
@@ -249,13 +264,13 @@ const AREAS = [
       ["abteilungen", "Mehrere Abteilungen"],
       ["beitraege", "Unterschiedliche Beitragssätze"],
       ["familie", "Ein Zahler, mehrere Personen"],
-      ["verband", "Bestandsmeldung LSB/DOSB"]
+      ["halb", "Halber Beitrag nach dem 30.6."]
     ],
     yes: {
       abteilungen: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "sportmember", "netxp"],
       beitraege: ["easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "sportmember", "netxp"],
       familie: ["orgo", "easyverein", "sewobe", "kurabu", "bundaris", "vereinscloud", "vereinster", "meinverein", "netxp"],
-      verband: ["easyverein", "webling", "campai", "kurabu", "clubway", "vereinscloud", "vereinster", "meinverein", "netxp"]
+      halb: []
     },
     notes: {
       "ledenboek:abteilungen": "Gruppen und Ausschüsse sind beschrieben. Einen Familienzahler nennt die gesichtete Seite nicht.",
@@ -279,16 +294,178 @@ const AREAS = [
       "clubdesk:verband": "Belegt ist eine Schnittstelle zu nuLiga. Eine Bestandsmeldung an den LSB oder DOSB ist nicht belegt.",
       "netxp:abteilungen": "Mitglieder lassen sich einer oder mehreren Sparten und Abteilungen zuordnen. Sparten steuern Beiträge und Auswertungen.",
       "netxp:familie": "Ein Zahler, auch ein Nichtmitglied, übernimmt Beiträge anderer Personen. Der Vereinsbeitrag und ein Spartenbeitrag können verschiedene Zahler haben.",
-      "netxp:verband": "Assistent für die DOSB- und LSB-Bestandsmeldung, Datei ja.dat. Der Badische Sportbund ist nicht namentlich genannt."
+      "netxp:halb": "Anteilige Beiträge sind nicht in dieser Form beschrieben. Die Regel halb ab dem 30. Juni steht auf den gesichteten Seiten nicht."
+    }
+  },
+  {
+    id: "stammdaten",
+    role: "geschaeft",
+    title: "Stammdaten",
+    features: [
+      ["adress", "Adresse und Kontakt"],
+      ["austritt", "Eintritt und Austritt"],
+      ["ehrung", "Ehrungen"],
+      ["funktion", "Vorstand, Übungsleiter, Abteilungsleiter"]
+    ],
+    yes: {
+      adress: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
+      austritt: ["easyverein", "vereinster", "meinverein", "netxp"],
+      ehrung: ["easyverein", "vereinster"],
+      funktion: ["campai", "sewobe", "vereinster"]
+    },
+    notes: {
+      "easyverein:ehrung": "Die Startseite nennt Jubiläen und eine Erinnerung daran. Eine eigene Ehrungsliste mit Urkunde ist nicht beschrieben.",
+      "vereinster:ehrung": "Mitgliedsjubiläen nach Vereinsjahren erscheinen im Dashboard.",
+      "vereinster:austritt": "Beitritts- und Austrittsdaten sind genannt.",
+      "meinverein:austritt": "Mitgliedschaftszeiträume und frühere Mitgliedschaften sind beschrieben.",
+      "netxp:funktion": "Die Mitgliederverwaltung nennt Mitglieder und Übungsleiter. Ein Feld für Vorstand oder Abteilungsleiter ist dort nicht ausgeführt.",
+      "campai:funktion": "Ehrenämter und Aufgaben eines Kontakts lassen sich festhalten.",
+      "sewobe:funktion": "Sparten, Gruppen und Zuständigkeiten sind beschrieben.",
+      "vereinster:funktion": "Funktion und Ehrenamt je Mitglied sind genannt."
+    }
+  },
+  {
+    id: "bestand",
+    role: "geschaeft",
+    title: "Bestandsmeldung an den Verband",
+    features: [
+      ["verband", "Datei für BSB, LSB oder DOSB"]
+    ],
+    yes: {
+      verband: ["easyverein", "webling", "campai", "kurabu", "clubway", "vereinscloud", "vereinster", "meinverein", "netxp"]
+    },
+    notes: {
+      "easyverein:verband": "DOSB-Statistik und LSB-Export als XML. Der Badische Sportbund ist nicht namentlich genannt.",
+      "webling:verband": "LSB/DOSB-Export für die Mitgliedermeldung in Deutschland.",
+      "campai:verband": "LSB-Export mit einem Klick. Der Badische Sportbund ist nicht namentlich genannt.",
+      "kurabu:verband": "Geführte Bestandserhebung, nach Angabe des Anbieters im Format jedes Landessportbunds. Den Badischen Sportbund im Test einmal erzeugen.",
+      "clubway:verband": "DOSB-XML für die Bestandserhebung. Der Badische Sportbund ist nicht namentlich genannt.",
+      "vereinscloud:verband": "BSB Nord und BSB Freiburg sind namentlich genannt, dazu DOSB-XML.",
+      "vereinster:verband": "DOSB-XML nur im Tarif Organisation. Der veröffentlichte Tarif endet bei 1.000 Mitgliedern, der Verein hat etwa 1.400.",
+      "meinverein:verband": "A- und B-Meldungen als Excel oder XML. Der Badische Sportbund ist nicht namentlich genannt.",
+      "netxp:verband": "Assistent für die DOSB- und LSB-Bestandsmeldung, Datei ja.dat. Der Badische Sportbund ist nicht namentlich genannt.",
+      "clubdesk:verband": "Belegt ist eine Schnittstelle zu nuLiga. Eine Bestandsmeldung an den LSB oder DOSB ist nicht belegt."
+    }
+  },
+  {
+    id: "uebungsleiter",
+    role: "geschaeft",
+    title: "Übungsleiter, Kurse und Belegung",
+    features: [
+      ["pauschale", "Übungsleiterpauschale"],
+      ["zeit", "Zeiterfassung"],
+      ["kurse", "Kurse"],
+      ["halle", "Hallen- oder Platzbelegung"],
+      ["gruppen", "Trainingsgruppen"]
+    ],
+    yes: {
+      pauschale: ["kurabu", "campai"],
+      zeit: ["kurabu", "campai", "sewobe"],
+      kurse: ["campai", "clubway", "vereinonline"],
+      halle: ["sewobe"],
+      gruppen: ["sewobe", "sportmember", "kurabu"]
+    },
+    notes: {
+      "kurabu:pauschale": "Übungsleiterpauschale und Ehrenamtspauschale mit Jahresgrenze, Stunden in der App oder im Browser.",
+      "kurabu:zeit": "Stunden erfasst die Übungsleitung selbst. Aus einem abgeschlossenen Training wird eine abrechenbare Stunde.",
+      "campai:pauschale": "Stunden, Pauschalen, Fahrten und Auslagen, mit Freibetrag für die Übungsleiterpauschale.",
+      "campai:zeit": "Ehrenamtliche reichen Stunden je Abrechnungszeitraum ein.",
+      "campai:kurse": "Kurs- und Platzbuchung ist auf der Vergleichsseite vom 22. September 2026 als Anbieterangabe genannt.",
+      "sewobe:zeit": "Zeiterfassung ist als eigenes, kostenpflichtiges Modul beschrieben.",
+      "sewobe:halle": "Einer Trainingsgruppe lassen sich Räume und Trainingszeiten zuordnen.",
+      "sewobe:gruppen": "Trainingsgruppen mit Trainer, Teilnehmern, Räumen und Zeiten.",
+      "clubway:kurse": "Kurse mit festen Terminen und Online-Anmeldung.",
+      "clubway:gruppen": "Die Anwesenheitskontrolle nennt Trainings- und Spielbetrieb. Eigene Trainingsgruppen sind nicht als Stammdaten beschrieben.",
+      "vereinonline:kurse": "Kurs-, Platz- und Ticketbuchung ist als Anbieterangabe vom 22. September 2026 genannt.",
+      "sportmember:gruppen": "Beiträge und Zahlungen hängen an Mannschaften und Abteilungen.",
+      "kurabu:gruppen": "Die öffentliche API nennt Abteilungen und Teams."
+    }
+  },
+  {
+    id: "kommunikation",
+    role: "geschaeft",
+    title: "Serienbrief und E-Mail",
+    features: [
+      ["brief", "Serienbrief"],
+      ["email", "E-Mail an einzelne oder an alle"]
+    ],
+    yes: {
+      brief: ["netxp", "vereinster", "meinverein"],
+      email: ["easyverein", "webling", "campai", "sewobe", "meinverein", "netxp", "clubway", "vereinster", "vereinonline"]
+    },
+    notes: {
+      "netxp:brief": "Serienbriefe, Serien-E-Mails und SMS sind auf der Startseite genannt.",
+      "netxp:email": "Serien-E-Mails an Mitglieder.",
+      "vereinster:brief": "Serienbrief und PDF-Export ab dem Pro-Tarif.",
+      "meinverein:email": "E-Mails aus der Vereinsverwaltung an einzelne Kontakte oder Gruppen, auch Vorabankündigungen.",
+      "easyverein:email": "Geburtstage und Dokumente lassen sich per E-Mail versenden.",
+      "webling:email": "E-Mailversand ist beschrieben. Im kostenlosen Tarif bis 50 Adressen ist er nicht enthalten.",
+      "sewobe:email": "Ein Newsletter ist genannt. Ein Serienbrief ist auf den gesichteten Seiten nicht belegt.",
+      "clubway:email": "Nachrichten an Mitglieder sind beschrieben."
+    }
+  },
+  {
+    id: "antrag",
+    role: "geschaeft",
+    title: "Online-Antrag und Selbstverwaltung",
+    features: [
+      ["antrag", "Online-Mitgliedsantrag"],
+      ["signatur", "Digitale Unterschrift zum SEPA-Mandat"],
+      ["selbst", "Adresse und Bank selbst ändern"]
+    ],
+    yes: {
+      antrag: ["easyverein", "webling", "campai", "sewobe", "vereinonline", "meinverein", "clubdesk", "vereinscloud", "vereinster", "netxp"],
+      signatur: ["campai"],
+      selbst: ["webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"]
+    },
+    notes: {
+      "campai:signatur": "Die SEPA-Lastschrift im Online-Antrag übernimmt Signatur, Datum und Mandatsreferenz. So beschrieben am 22. September 2026 auf den Anbieterseiten.",
+      "campai:antrag": "Digitaler Mitgliedsantrag, auch für Familien.",
+      "easyverein:antrag": "Mitgliedsanträge gehen in der Software ein. Eine digitale Unterschrift unter dem SEPA-Mandat ist auf der Startseite nicht genannt.",
+      "webling:antrag": "Das Beitrittsformular schreibt neue Anträge in eine Mitgliedergruppe.",
+      "meinverein:antrag": "Der Antrag läuft über das öffentliche Vereinsprofil. Eine Einbettung auf der eigenen Website ist nicht belegt.",
+      "netxp:antrag": "Mitglieder.Online ist der Online-Beitritt und ein kostenpflichtiges Zusatzmodul.",
+      "vereinscloud:antrag": "Online-Mitgliedsantrag inklusive SEPA-Mandat und Wunsch-Abteilung. Eine digitale Unterschrift ist nicht genannt.",
+      "vereinster:antrag": "Online-Aufnahmeformular in allen Tarifen.",
+      "clubdesk:antrag": "Der Antrag läuft über den Formulareditor. Die Übernahme in den Bestand ist nicht vollautomatisch.",
+      "sewobe:antrag": "Online-Anmeldeformulare sind genannt. Ein SEPA-Mandat im Formular ist nicht belegt.",
+      "vereinonline:antrag": "Der Mitgliedsantrag lässt sich per iFrame einbetten.",
+      "clubway:selbst": "Mitglieder pflegen Adresse und Bankverbindung selbst, in der App oder im Browser.",
+      "netxp:selbst": "Mitglieder.Online nimmt Adress- und Bankänderungen an, auf Wunsch erst nach Freigabe."
+    }
+  },
+  {
+    id: "listen",
+    role: "geschaeft",
+    title: "Listen im Jahresverlauf",
+    features: [
+      ["mitglieder", "Mitgliederlisten"],
+      ["ehrung", "Ehrungsliste langjähriger Mitglieder"],
+      ["geburtstag", "Runde Geburtstage"],
+      ["statistik", "Verlauf und Altersstruktur"]
+    ],
+    yes: {
+      mitglieder: ["ledenboek", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "kurabu", "bundaris", "vereinscloud", "vereinster", "netxp", "meinverein"],
+      ehrung: ["easyverein", "vereinster"],
+      geburtstag: ["easyverein"],
+      statistik: ["vereinscloud"]
+    },
+    notes: {
+      "easyverein:geburtstag": "Geburtstage und Jubiläen lassen sich in der Übersicht einblenden, auf Wunsch mit E-Mail.",
+      "easyverein:ehrung": "Jubiläen sind genannt. Eine fertige Ehrungsliste nach Vereinsjahren ist nicht als eigener Bericht beschrieben.",
+      "easyverein:statistik": "Filter nach Eintrittsdatum und Alter sind beschrieben. Ein fertiger Bericht zur Altersstruktur ist nicht genannt.",
+      "vereinscloud:statistik": "Mitgliederentwicklung, Altersstruktur und Beitragsaufkommen sind genannt.",
+      "vereinster:ehrung": "Jubiläen nach 10, 25, 40, 50, 60 und 70 Vereinsjahren.",
+      "netxp:mitglieder": "Die Mitgliederliste lässt sich als Excel exportieren."
     }
   },
   {
     id: "rollen",
     role: "geschaeft",
-    title: "Getrennte Rollen",
+      title: "Rechte der Abteilungsleiter",
     features: [
       ["rollen", "Eigene Rollen"],
-      ["sparte", "Nur die eigene Abteilung"],
+      ["sparte", "Nur die eigene Abteilung sehen und bearbeiten"],
       ["portal", "Mitglied pflegt eigene Daten"],
       ["lesen", "API-Schlüssel nur lesen"]
     ],
@@ -341,16 +518,22 @@ const AREAS = [
   {
     id: "browser",
     role: "it",
-    title: "Nur im Browser",
+    title: "Browser und Smartphone",
     features: [
       ["browser", "Ohne Installation im Browser"],
       ["gleichzeitig", "Mehrere Personen gleichzeitig"],
-      ["app", "Eigene App"]
+      ["app", "Eigene App"],
+      ["anwesenheit", "Anwesenheit am Smartphone"],
+      ["buchung", "Kurs oder Platz online buchen"],
+      ["karte", "PayPal oder Kreditkarte"]
     ],
     yes: {
       browser: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
       gleichzeitig: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
-      app: ["easyverein", "campai", "kurabu", "clubway", "vereinscloud", "meinverein", "sportmember"]
+      app: ["easyverein", "campai", "kurabu", "clubway", "vereinscloud", "meinverein", "sportmember", "sewobe"],
+      anwesenheit: ["sewobe", "clubway", "sportmember"],
+      buchung: ["campai", "clubway", "vereinonline", "vereinscloud", "sportmember"],
+      karte: ["sportmember", "orgo"]
     },
     notes: {
       "webling:app": "Webling nennt die Arbeit im Browser und ausdrücklich keine eigene App.",
@@ -359,7 +542,67 @@ const AREAS = [
       "clubdesk:app": "ClubDesk nennt die Arbeit im Browser. Eine native App ist nicht belegt.",
       "netxp:browser": "Heute ist es ein Windows-Programm. Der Browserzugriff ist eine kostenpflichtige Webzugangslizenz, eine Lizenz je gleichzeitiger Sitzung. Die Browser-Plattform ist bis 2031 angekündigt.",
       "netxp:gleichzeitig": "Mehrere Personen arbeiten am zentralen Bestand. Jede Webzugangslizenz gilt für eine gleichzeitige Sitzung.",
-      "netxp:app": "Android und iOS erreichen die Software über den Browser. Eine App in den Stores ist die Ankündigung bis 2031."
+      "netxp:app": "Android und iOS erreichen die Software über den Browser. Eine App in den Stores ist die Ankündigung bis 2031.",
+      "sewobe:app": "Anwesenheit läuft über die App, einen QR-Code oder das Webportal.",
+      "sewobe:anwesenheit": "Trainer haken die Trainingsgruppe in der App ab oder scannen den QR-Code des Mitgliedsausweises.",
+      "clubway:anwesenheit": "Die Anwesenheitskontrolle ersetzt die Papierliste und erzeugt Aktivitätsberichte.",
+      "sportmember:anwesenheit": "Anwesenheiten sind Teil der öffentlichen API und der Trainer-Oberfläche.",
+      "clubway:buchung": "Kurse lassen sich online anmelden. Eine Bezahlung per PayPal oder Kreditkarte ist dort nicht genannt.",
+      "vereinscloud:buchung": "In der App lassen sich Plätze buchen und Anmeldungen abgeben.",
+      "sportmember:karte": "Beiträge und Zahlungsaktivitäten per Kreditkarte oder SEPA. PayPal ist nicht genannt.",
+      "sportmember:buchung": "Zahlungsaktivitäten und Anmeldung über SportMember, auch für Mannschaften.",
+      "orgo:karte": "Zahlungen laufen über Stripe, also Karte. PayPal und eine Kursbuchung sind nicht belegt.",
+      "vereinonline:buchung": "Kurs-, Platz- und Ticketbuchung ist als Anbieterangabe vom 22. September 2026 genannt.",
+      "campai:buchung": "Kurs- und Platzbuchung inklusive Ticketverkauf, angegeben am 22. September 2026."
+    }
+  },
+  {
+    id: "preis",
+    role: "kasse",
+    title: "Preis für etwa 1400 Mitglieder",
+    features: [
+      ["staffel", "Preis nach Mitgliederzahl"],
+      ["modul", "Einzelne Module extra"],
+      ["inklusive", "Funktionen im Grundpreis"]
+    ],
+    yes: {
+      staffel: ["easyverein", "webling", "campai", "sewobe", "meinverein", "clubdesk", "vereinster"],
+      modul: ["clubway", "netxp", "sewobe"],
+      inklusive: ["meinverein"]
+    },
+    notes: {
+      "easyverein:staffel": "Der Preis steigt mit der Mitgliederzahl.",
+      "webling:staffel": "Abrechnung nach Adressen, nicht nach Benutzern.",
+      "campai:staffel": "Der Einstieg ist nach Mitgliederzahl gestaffelt.",
+      "sewobe:staffel": "Der BASIC-Tarif nennt einen Preis bis 1.000 Mitglieder, darüber eigene Editionen.",
+      "sewobe:modul": "Die Buchhaltung und die Zeiterfassung sind kostenpflichtige Zusatzmodule.",
+      "meinverein:staffel": "Vier Stufen nach Mitgliederzahl. Beitragswesen, Banking und App stecken in allen Stufen.",
+      "meinverein:inklusive": "Der Unterschied der Stufen liegt in der Rechteverwaltung, nicht in SEPA oder der App.",
+      "clubdesk:staffel": "Dauerhaft kostenlos bis 50 Mitglieder, danach ein Monatspreis. SEPA erst in den Bezahlversionen.",
+      "vereinster:staffel": "Starter, Pro und Organisation staffeln nach Mitgliederzahl. Organisation endet bei 1.000.",
+      "clubway:modul": "SEPA-Lastschrift und die REST-API sind kostenpflichtige Zusatzmodule.",
+      "netxp:modul": "Mitglieder.Online und die Webzugangslizenz werden extra bestellt."
+    }
+  },
+  {
+    id: "migration",
+    role: "it",
+    title: "Übernahme aus ProWinner",
+    features: [
+      ["historie", "Historie und Abteilungen"],
+      ["mandat", "Mandatsreferenz und Datum"],
+      ["posten", "Offene Posten"],
+      ["notiz", "Notizen, Ehrungen, Sonderkündigung"]
+    ],
+    yes: {
+      historie: [],
+      mandat: [],
+      posten: [],
+      notiz: []
+    },
+    notes: {
+      "netxp:historie": "Der Import von Mitgliedern als CSV ist beschrieben und als Einrichtung kostenlos angeboten. Ein verlustfreier Satz aus ProWinner mit Historie ist nicht belegt.",
+      "easyverein:mandat": "Ob Mandatsreferenz und Datum aus einem Fremdbestand erhalten bleiben, steht auf den gesichteten Seiten nicht."
     }
   },
   {
@@ -569,22 +812,38 @@ const AREAS = [
   }
 ];
 const DEFAULT_WEIGHTS = {
-  sepa: 20,
-  sparten: 15,
-  rollen: 10,
-  deutsch: 5,
+  sepa: 10,
+  stammdaten: 5,
+  sparten: 8,
+  bestand: 12,
+  uebungsleiter: 5,
+  kommunikation: 5,
+  antrag: 6,
+  listen: 6,
+  rollen: 6,
+  deutsch: 4,
+  migration: 4,
   browser: 5,
-  datenschutz: 10,
-  ausstieg: 10,
-  schnittstelle: 15,
-  support: 10
+  preis: 4,
+  datenschutz: 4,
+  ausstieg: 4,
+  schnittstelle: 8,
+  support: 4
 };
 const AREA_COLOR = {
   sepa: "#1d4ed8",
+  stammdaten: "#0369a1",
   sparten: "#c2410c",
-  rollen: "#15803d",
+  bestand: "#b45309",
+  uebungsleiter: "#9a3412",
+  kommunikation: "#0f766e",
+  antrag: "#15803d",
+  listen: "#3f6212",
+  rollen: "#166534",
   deutsch: "#0f766e",
+  migration: "#7c2d12",
   browser: "#57534e",
+  preis: "#1e3a8a",
   datenschutz: "#7c3aed",
   ausstieg: "#a16207",
   schnittstelle: "#6d28d9",
