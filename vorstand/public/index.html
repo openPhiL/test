@@ -1092,13 +1092,7 @@ const CONTACTS = {
   andere: { email: "", note: "Für einen Anbieter, der nicht auf dieser Liste steht. Die Adresse setzen Sie selbst ein." }
 };
 let mailOffer = "andere";
-function offerLabel(offerId) {
-  if (offerId === "andere") return "Ihre Vereinssoftware";
-  const found = OFFERS.find((offer) => offer[0] === offerId);
-  return found ? found[1] : offerId;
-}
 function mailText(offerId) {
-  const contact = CONTACTS[offerId];
   const sections = [];
   let asked = 0;
   let skipped = 0;
@@ -1108,40 +1102,29 @@ function mailText(offerId) {
     area.features.forEach((feature) => {
       const question = ASK[area.id + ":" + feature[0]];
       if (!question) return;
-      let line = number + ". " + question;
-      if (offerId !== "andere") {
-        const state = cellState(area, offerId, feature[0]);
-        if (state === "yes") {
-          skipped += 1;
-          return;
-        }
-        const tag = state === "no" ? "[auf Ihren Seiten verneint] " : "[auf Ihren Seiten nicht gefunden] ";
-        line = number + ". " + tag + question;
+      if (offerId !== "andere" && cellState(area, offerId, feature[0]) === "yes") {
+        skipped += 1;
+        return;
       }
-      lines.push(line);
+      lines.push(number + ". " + question);
       number += 1;
       asked += 1;
     });
     if (lines.length) sections.push(area.title + "\n" + lines.join("\n"));
   });
-  const to = contact.email || "(Adresse einsetzen)";
-  const subject = "TV Neuenburg 1926 e.V., etwa 1400 Mitglieder: Fragen zu " + offerLabel(offerId);
-  const intro = offerId === "andere"
-    ? "Bitte beantworten Sie jeden Punkt mit ja oder nein und einem Satz, wie es bei Ihnen geht."
-    : "Wir haben Ihre öffentlichen Seiten gelesen. Unten stehen nur die Punkte, die dort nicht stehen, und die Punkte, die Sie verneinen. Bitte antworten Sie je Punkt mit ja oder nein und einem Satz zum Weg.";
   const full = [
-    "An: " + to,
-    "Betreff: " + subject,
+    "Guten Tag!",
     "",
-    "Guten Tag,",
+    "Mein Name ist Philipp Fink und ich bin für den TV Neuenburg 1926 e.V. in Neuenburg am Rhein auf der Suche nach einer moderneren Mitgliederverwaltungssoftware als Ablöse für ProWinner.",
     "",
-    "wir sind der TV Neuenburg 1926 e.V. in Neuenburg am Rhein. Wir haben etwa 1400 Mitglieder in den Abteilungen Turnen, Handball, Tennis, Schwimmen, Judo und Ski/Wandern und melden den Bestand an den Badischen Sportbund. Der Bestand liegt heute in ProWinner. Wir suchen eine Software, die im Browser läuft.",
+    "Wir haben etwa 1400 Mitglieder in den Abteilungen Turnen, Handball, Tennis, Schwimmen, Judo und Ski/Wandern und melden den Bestand an den Badischen Sportbund.",
     "",
-    intro + " Den Auftragsverarbeitungsvertrag schicken Sie uns bitte mit der Antwort, bevor wir echte Mitgliederdaten importieren.",
+    "Ich habe folgend ein paar Fragen formuliert, deren Antworten ich auf Ihrer Webseite nicht oder nicht vollständig geklärt bekomme. Darf ich Sie bitten, sich einen Moment Zeit zu nehmen und diese Fragen zu beantworten?",
     "",
     sections.join("\n\n"),
     "",
     "Mit freundlichen Grüßen",
+    "Philipp Fink",
     "TV Neuenburg 1926 e.V."
   ].join("\n");
   return { full, asked, skipped };
@@ -1154,7 +1137,7 @@ function renderMail() {
   ).join("");
   const address = contact.email
     ? `<a href="mailto:${escapeHtml(contact.email)}">${escapeHtml(contact.email)}</a>`
-    : "keine Adresse hinterlegt, im Text oben einsetzen";
+    : "keine öffentliche Adresse hinterlegt";
   const box = document.getElementById("mail-box");
   if (!box) return;
   box.innerHTML = `<div class="card"><div class="mail-actions"><label>Anbieter <select id="mail-offer">${options}</select></label><button type="button" id="mail-copy">Text kopieren</button></div><p>${address}</p><p class="muted">${escapeHtml(contact.note)} ${mail.asked} Fragen in dieser Mail${mail.skipped ? `, ${mail.skipped} Punkte sind schon belegt und werden nicht gefragt` : ""}.</p><textarea id="mail-body">${escapeHtml(mail.full)}</textarea></div>`;
