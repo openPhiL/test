@@ -108,7 +108,7 @@
 
   <div class="note">
     <strong>Erster Schritt sind die Ranglisten.</strong>
-    Kasse, Geschäftsstelle und IT haken an, was sie wollen, und geben jedem Block ein Gewicht. Die Gesamtliste zählt diese Gewichte zusammen. Abgewähltes zählt nicht mit. Niemand fällt heraus. Alle siebzehn geprüften Angebote stehen in jeder Rangliste. Die Blöcke folgen der Liste der notwendigen Funktionen, Stand 27. November 2026. Die Bestandsmeldung an den Verband ist darin der schwerste Block. Belege der einzelnen Zellen: 16. Oktober 2026, ergänzt am 27. November 2026, öffentliche Anbieterangaben. Die erste Anbieterantwort ist von Ledenboek am 28. November 2026. Noch ohne eigenes Testkonto.
+    Kasse, Geschäftsstelle und IT haken an, was sie wollen, und geben jedem Block ein Gewicht. Die Gesamtliste zählt diese Gewichte zusammen. Abgewähltes zählt nicht mit. Niemand fällt heraus. Alle siebzehn geprüften Angebote stehen in jeder Rangliste. Die Blöcke folgen der Liste der notwendigen Funktionen, Stand 27. November 2026. Die Bestandsmeldung an den Verband ist darin der schwerste Block. Belege der einzelnen Zellen: 16. Oktober 2026, ergänzt am 27. November 2026, öffentliche Anbieterangaben. Anbieterantworten bisher: Ledenboek und DigitalMembers, beide am 28. November 2026. Noch ohne eigenes Testkonto.
   </div>
 
   <h2>Erster Schritt: Ranglisten</h2>
@@ -123,6 +123,12 @@
         <td>28.11.2026</td>
         <td>1 Tag</td>
         <td>Die Antwort geht die Fragen der Reihe nach durch, schreibt bei zwei Punkten „teilweise“ und markiert, was erst nach der Mail ergänzt wurde. Ein Testzugang für 30 Tage ist angeboten. Nicht vollständig bestätigt sind die Bestandsmeldung für den Badischen Sportbund, eine Lastschrift für mehrere Personen, die Abrechnung der Übungsleiterpauschale und die Beschränkung der Abteilungsrolle. Die App ist eingereicht und noch nicht freigegeben.</td>
+      </tr>
+      <tr>
+        <td>DigitalMembers</td>
+        <td>28.11.2026</td>
+        <td>1 Tag</td>
+        <td>Kurze, ehrliche Antwort, ohne den Katalog Punkt für Punkt. SEPA-Lastschrift, Gläubiger-ID, Mandate und pain.008 können sie noch nicht, realistisch allenfalls in einem Jahr. Heute laufen Rechnungen über die Schweizer QR-Rechnung, Kreditkarte und TWINT, das Konto wird über den Kontoauszug abgeglichen. Bestandsmeldung an den Badischen Sportbund und Übungsleiterpauschale nach deutschem Steuerrecht passen heute nicht. Die übrigen Fragen bleiben offen.</td>
       </tr>
     </tbody>
   </table>
@@ -220,11 +226,11 @@ const AREAS = [
       direkt: ["sewobe", "vereinonline", "clubway", "meinverein", "netxp"],
       rueck: ["ledenboek", "sewobe", "kurabu", "easyverein", "campai", "netxp"],
       gebuehr: ["ledenboek", "sewobe", "campai", "kurabu"],
-      auszug: ["webling", "bundaris", "sewobe", "kurabu", "ledenboek", "vereinonline", "clubway", "meinverein", "clubdesk", "netxp"],
+      auszug: ["digitalmembers", "webling", "bundaris", "sewobe", "kurabu", "ledenboek", "vereinonline", "clubway", "meinverein", "clubdesk", "netxp"],
       familie: ["bundaris"],
       pruefung: ["ledenboek", "bundaris", "sewobe"],
       vorab: ["ledenboek", "bundaris", "vereinonline", "meinverein"],
-      rechnung: ["ledenboek", "easyverein", "webling", "campai", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "meinverein", "clubdesk", "netxp"],
+      rechnung: ["digitalmembers", "ledenboek", "easyverein", "webling", "campai", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "meinverein", "clubdesk", "netxp"],
       dauerauftrag: ["ledenboek"],
       mahnsperre: ["ledenboek"]
     },
@@ -236,6 +242,22 @@ const AREAS = [
     },
     partial: {
       familie: ["ledenboek"]
+    },
+    pending: {
+      glaeubiger: ["digitalmembers"],
+      mandat: ["digitalmembers"],
+      eltern: ["digitalmembers"],
+      datei: ["digitalmembers"],
+      format08: ["digitalmembers"],
+      folge: ["digitalmembers"],
+      einmal: ["digitalmembers"],
+      sammel: ["digitalmembers"],
+      direkt: ["digitalmembers"],
+      rueck: ["digitalmembers"],
+      gebuehr: ["digitalmembers"],
+      familie: ["digitalmembers"],
+      pruefung: ["digitalmembers"],
+      vorab: ["digitalmembers"]
     },
     notes: {
       "bundaris:glaeubiger": "pain.008 setzt die Gläubiger-ID voraus. Ein eigenes Eingabefeld ist auf der Funktionsseite nicht beschrieben.",
@@ -260,7 +282,22 @@ const AREAS = [
       "webling:rueck": "Beschrieben ist ein manuelles Umbuchen und eine neue Rechnung, keine automatische Zuordnung.",
       "campai:datei": "Belegt sind Lastschrift und Rücklastschrift-Assistent. Das Dateiformat PAIN.008 ist nicht genannt.",
       "orgo:datei": "Zahlungen laufen über Stripe. Eine PAIN.008-Datei für die Hausbank ist nicht belegt.",
-      "digitalmembers:datei": "Belegt sind QR-Rechnung und TWINT. Eine deutsche PAIN.008-Datei ist nicht belegt.",
+      "digitalmembers:datei": "Antwort am 28.11.2026: SEPA-Lastschriften mit Gläubiger-ID, Mandaten und pain.008-Datei können sie noch nicht. SEPA steht auf der Liste, realistisch allenfalls in einem Jahr.",
+      "digitalmembers:glaeubiger": "Antwort am 28.11.2026: Gläubiger-ID und SEPA-Lastschrift können sie noch nicht. Realistisch allenfalls in einem Jahr.",
+      "digitalmembers:mandat": "Antwort am 28.11.2026: Mandate können sie noch nicht. Realistisch allenfalls in einem Jahr.",
+      "digitalmembers:eltern": "Antwort am 28.11.2026: Ohne SEPA-Mandate gibt es heute keinen abweichenden Kontoinhaber in einer Lastschrift.",
+      "digitalmembers:format08": "Antwort am 28.11.2026: Eine pain.008-Datei können sie noch nicht.",
+      "digitalmembers:folge": "Antwort am 28.11.2026: Ohne SEPA-Lastschrift gibt es heute keine Erst- und Folgelastschrift.",
+      "digitalmembers:einmal": "Antwort am 28.11.2026: Ohne SEPA-Lastschrift gibt es heute keine Einmal- oder Wiederholungslastschrift.",
+      "digitalmembers:sammel": "Antwort am 28.11.2026: Ohne SEPA-Lastschrift gibt es heute keinen Sammel- oder Einzelauftrag.",
+      "digitalmembers:direkt": "Antwort am 28.11.2026: Ohne SEPA-Lastschrift gibt es heute keine Übergabe an die Hausbank.",
+      "digitalmembers:rueck": "Antwort am 28.11.2026: Ohne SEPA-Lastschrift gibt es heute keine Rücklastschrift.",
+      "digitalmembers:gebuehr": "Antwort am 28.11.2026: Ohne SEPA-Lastschrift gibt es heute keine Rücklastschriftgebühr.",
+      "digitalmembers:familie": "Antwort am 28.11.2026: Ohne SEPA-Lastschrift gibt es heute keine gemeinsame Lastschrift für mehrere Personen.",
+      "digitalmembers:pruefung": "Antwort am 28.11.2026: Ohne SEPA-Datei gibt es heute keinen Lastschriftlauf zum Prüfen.",
+      "digitalmembers:vorab": "Antwort am 28.11.2026: Ohne SEPA-Lastschrift gibt es heute keine Vorabankündigung.",
+      "digitalmembers:auszug": "Antwort am 28.11.2026: Das Bankkonto wird über den Kontoauszug abgeglichen.",
+      "digitalmembers:rechnung": "Antwort am 28.11.2026: Rechnungen laufen über die Schweizer QR-Rechnung, dazu Kreditkarte und TWINT.",
       "clubway:glaeubiger": "Die Hilfe nennt ein Feld für die Gläubiger-ID. SEPA-Lastschrift ist ein kostenpflichtiges Zusatzmodul.",
       "clubway:datei": "SEPA-XML zum Download, das Format ist je Bank wählbar. pain.008.001.08 ist nicht genannt. Zusätzlich gibt es EBICS-Direktversand.",
       "clubway:auszug": "CAMT.053 lässt sich importieren und den Rechnungen zuordnen.",
@@ -389,6 +426,7 @@ const AREAS = [
       "meinverein:verband": "A- und B-Meldungen als Excel oder XML. Der Badische Sportbund ist nicht namentlich genannt.",
       "netxp:verband": "Assistent für die DOSB- und LSB-Bestandsmeldung, Datei ja.dat. Der Badische Sportbund ist nicht namentlich genannt.",
       "clubdesk:verband": "Belegt ist eine Schnittstelle zu nuLiga. Eine Bestandsmeldung an den LSB oder DOSB ist nicht belegt.",
+      "digitalmembers:verband": "Antwort am 28.11.2026: Die Bestandsmeldung an den Badischen Sportbund passt heute nicht. Ob eine Datei für einen anderen Verband existiert, sagt die Antwort nicht.",
       "ledenboek:verband": "Antwort am 28.11.2026: Teilweise. Bestandsmeldung mit A- und B-Zahlen, Download als XML nach der DOSB-Schnittstelle und als Excel. Eine Person in zwei Abteilungen mit demselben Fachverband zählt einmal. Mit dem Badischen Sportbund ist die Datei noch nicht erprobt, einen anderen Landessportbund beliefern sie bisher nicht."
     }
   },
@@ -414,6 +452,7 @@ const AREAS = [
       pauschale: ["ledenboek"]
     },
     notes: {
+      "digitalmembers:pauschale": "Antwort am 28.11.2026: Die Übungsleiterpauschale nach deutschem Steuerrecht passt heute nicht. Ob eine andere Abrechnung existiert, sagt die Antwort nicht.",
       "ledenboek:pauschale": "Antwort am 28.11.2026: Teilweise. Jahresübersicht der freigegebenen Stunden und Beträge, Warnung oberhalb von 3.300 Euro und 960 Euro, beide Grenzen einstellbar. Das ist eine Übersicht und keine steuerliche Abrechnung. Nach der Mail ergänzt.",
       "ledenboek:zeit": "Antwort am 28.11.2026: Übungsleiter tragen Stunden im Mitgliederportal ein, pro Gruppe und Datum. Der Vorstand gibt frei oder lehnt ab. Nach der Mail ergänzt.",
       "ledenboek:kurse": "Antwort am 28.11.2026: Veranstaltung mit Termin, Teilnehmerzahl, Beitrag, Warteliste und einem Kursleiter aus den Mitgliedern. Nach der Mail ergänzt.",
@@ -473,8 +512,12 @@ const AREAS = [
       signatur: ["ledenboek", "campai"],
       selbst: ["ledenboek", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"]
     },
+    pending: {
+      signatur: ["digitalmembers"]
+    },
     notes: {
       "ledenboek:antrag": "Antwort am 28.11.2026: Das Formular bindet man mit einem Code auf der eigenen Website ein. Auf Wunsch wird der Antrag erst nach Freigabe zur Mitgliedschaft.",
+      "digitalmembers:signatur": "Antwort am 28.11.2026: Mandate können sie noch nicht. Eine digitale Unterschrift zum SEPA-Mandat gibt es damit heute nicht.",
       "ledenboek:signatur": "Antwort am 28.11.2026: Bei der SEPA-Datei unterschreibt das Mitglied das Mandat digital über einen Link. Gespeichert werden Referenz, Zeitpunkt und Wortlaut. Bei Mollie stimmt der Antragsteller im Formular zu.",
       "ledenboek:selbst": "Antwort am 28.11.2026: Die Adresse ändert das Mitglied im Portal sofort, über das Formular auf der Website erst nach Freigabe. Für eine neue Bankverbindung unterschreibt es online ein neues Mandat.",
       "campai:signatur": "Die SEPA-Lastschrift im Online-Antrag übernimmt Signatur, Datum und Mandatsreferenz. So beschrieben am 22. September 2026 auf den Anbieterseiten.",
@@ -603,7 +646,7 @@ const AREAS = [
       app: ["easyverein", "campai", "kurabu", "clubway", "vereinscloud", "meinverein", "sportmember", "sewobe"],
       anwesenheit: ["ledenboek", "sewobe", "clubway", "sportmember"],
       buchung: ["ledenboek", "campai", "clubway", "vereinonline", "vereinscloud", "sportmember"],
-      karte: ["ledenboek", "sportmember", "orgo"]
+      karte: ["digitalmembers", "ledenboek", "sportmember", "orgo"]
     },
     no: {
       app: ["webling"]
@@ -615,6 +658,7 @@ const AREAS = [
       "ledenboek:app": "Antwort am 28.11.2026: Die App für iPhone und Android ist bei Apple und Google eingereicht und wartet auf die Freigabe. Bis dahin läuft alles im Browser auf dem Smartphone.",
       "ledenboek:anwesenheit": "Antwort am 28.11.2026: Der Übungsleiter hakt die Anwesenheit am eigenen Smartphone ab. Nach der Mail ergänzt.",
       "ledenboek:buchung": "Antwort am 28.11.2026: Kurse und Plätze buchen Mitglieder online, die Buchung steht sofort beim Verein.",
+      "digitalmembers:karte": "Antwort am 28.11.2026: Zahlungen per Kreditkarte und TWINT. PayPal ist in der Antwort nicht genannt.",
       "ledenboek:karte": "Antwort am 28.11.2026: Über Mollie, Kreditkarte und PayPal, wenn PayPal im Mollie-Konto aktiv ist. Mollie zahlt auf das Vereinskonto aus. Es gelten die 2 Prozent.",
       "webling:app": "Webling nennt die Arbeit im Browser und ausdrücklich keine eigene App.",
       "ledenboek:browser": "Webanwendung, Server bei Hetzner in Deutschland.",
@@ -686,8 +730,12 @@ const AREAS = [
       posten: ["ledenboek"],
       notiz: ["ledenboek"]
     },
+    pending: {
+      mandat: ["digitalmembers"]
+    },
     notes: {
       "ledenboek:historie": "Antwort am 28.11.2026: Der Import liest Excel oder CSV, auch mit deutschen Spaltennamen wie Eintritt und Austritt. Abteilungen werden Gruppen. Vereinsfunktionen kommen als Rollen ohne Rechte mit. Nach der Mail ergänzt.",
+      "digitalmembers:mandat": "Antwort am 28.11.2026: Mandate können sie noch nicht. Eine Übernahme von Mandatsreferenz und Datum ist damit heute nicht möglich.",
       "ledenboek:mandat": "Antwort am 28.11.2026: Mandatsreferenz, Datum der Unterschrift und die Art des Mandats kommen mit. Die Art wurde nach der Mail ergänzt.",
       "ledenboek:posten": "Antwort am 28.11.2026: Offene Posten aus Excel oder CSV werden offene Rechnungen, ohne Mail, danach kann man mahnen oder einziehen. Nach der Mail ergänzt.",
       "ledenboek:notiz": "Antwort am 28.11.2026: Notizen, Ehrungen und Vermerke kommen als eigene Felder mit. Eine Sonderkündigung ist in der Antwort nicht eigens genannt.",
