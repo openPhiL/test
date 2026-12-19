@@ -108,7 +108,7 @@
 
   <div class="note">
     <strong>Erster Schritt sind die Ranglisten.</strong>
-    Kasse, Geschäftsstelle und IT haken an, was sie wollen, und geben jedem Block ein Gewicht. Die Gesamtliste zählt diese Gewichte zusammen. Abgewähltes zählt nicht mit. Niemand fällt heraus. Alle siebzehn geprüften Angebote stehen in jeder Rangliste. Die Blöcke folgen der Liste der notwendigen Funktionen, Stand 27. November 2026. Die Bestandsmeldung an den Verband ist darin der schwerste Block. Belege der einzelnen Zellen: 16. Oktober 2026, ergänzt am 27. November 2026, öffentliche Anbieterangaben. Anbieterantworten bisher: Ledenboek und DigitalMembers, beide am 28. November 2026. Noch ohne eigenes Testkonto.
+    Kasse, Geschäftsstelle und IT haken an, was sie wollen, und geben jedem Block ein Gewicht. Die Gesamtliste zählt diese Gewichte zusammen. Abgewähltes zählt nicht mit. Niemand fällt heraus. Alle siebzehn geprüften Angebote stehen in jeder Rangliste. Die Blöcke folgen der Liste der notwendigen Funktionen, Stand 27. November 2026. Die Bestandsmeldung an den Verband ist darin der schwerste Block. Belege der einzelnen Zellen: 16. Oktober 2026, ergänzt am 27. November 2026, öffentliche Anbieterangaben. Anbieterantworten bisher: Ledenboek, DigitalMembers und Orgo am 28. November 2026, VereinsCloud am 29. November 2026. Noch ohne eigenes Testkonto.
   </div>
 
   <h2>Erster Schritt: Ranglisten</h2>
@@ -129,6 +129,18 @@
         <td>28.11.2026</td>
         <td>1 Tag</td>
         <td>Kurze, ehrliche Antwort, ohne den Katalog Punkt für Punkt. SEPA-Lastschrift, Gläubiger-ID, Mandate und pain.008 können sie noch nicht, realistisch allenfalls in einem Jahr. Heute laufen Rechnungen über die Schweizer QR-Rechnung, Kreditkarte und TWINT, das Konto wird über den Kontoauszug abgeglichen. Bestandsmeldung an den Badischen Sportbund und Übungsleiterpauschale nach deutschem Steuerrecht passen heute nicht. Die übrigen Fragen bleiben offen.</td>
+      </tr>
+      <tr>
+        <td>Orgo</td>
+        <td>28.11.2026</td>
+        <td>1 Tag</td>
+        <td>Offene Antwort auf Deutsch, ohne die 63 Einzelfragen. Orgo sagt selbst, dass es derzeit nicht die richtige Lösung ist: keine eigene SEPA-Datei, kein Beitrag aus mehreren Abteilungssätzen, keine fertige Meldung an den Landessportbund. Stripe kann Lastschrift mit Stripe als Gläubiger, ohne Übernahme der ProWinner-Mandate. Einzelne Punkte wie Portal, App oder Online-Antrag würden sie auf Nachfrage noch beantworten.</td>
+      </tr>
+      <tr>
+        <td>VereinsCloud</td>
+        <td>29.11.2026</td>
+        <td>2 Tage</td>
+        <td>Kurze Antwort, die 57 Fragen bleiben unbeantwortet. Sie schreiben, dass die VereinsCloud viele Anforderungen abdeckt, ohne einzelne Punkte zu bestätigen. Die Anforderungen zum Support können sie nicht erfüllen, weil sie die VereinsCloud nicht in Vollzeit betreiben.</td>
       </tr>
     </tbody>
   </table>
@@ -235,12 +247,17 @@ const AREAS = [
       mahnsperre: ["ledenboek"]
     },
     no: {
+      glaeubiger: ["orgo"],
       folge: ["vereinonline"],
-      datei: ["meinverein"],
-      direkt: ["ledenboek"],
-      rueck: ["webling"]
+      datei: ["meinverein", "orgo"],
+      format08: ["orgo"],
+      direkt: ["ledenboek", "orgo"],
+      rueck: ["webling", "orgo"]
     },
     partial: {
+      mandat: ["orgo"],
+      folge: ["orgo"],
+      vorab: ["orgo"],
       familie: ["ledenboek"]
     },
     pending: {
@@ -281,7 +298,15 @@ const AREAS = [
       "ledenboek:mahnsperre": "Antwort am 28.11.2026: Auf der Mitgliederkarte setzt man eine Mahnsperre. Dieses Mitglied bekommt keine Zahlungserinnerung, die Rechnungen laufen weiter. Nach der Mail ergänzt.",
       "webling:rueck": "Beschrieben ist ein manuelles Umbuchen und eine neue Rechnung, keine automatische Zuordnung.",
       "campai:datei": "Belegt sind Lastschrift und Rücklastschrift-Assistent. Das Dateiformat PAIN.008 ist nicht genannt.",
-      "orgo:datei": "Zahlungen laufen über Stripe. Eine PAIN.008-Datei für die Hausbank ist nicht belegt.",
+      "orgo:datei": "Antwort am 28.11.2026: Orgo erzeugt keine eigenen Lastschriftläufe und keine PAIN.008-Datei. Über Stripe entsteht ebenfalls keine Datei für die Hausbank. Stripe zahlt an den Verein aus, mit Gebühr je Lastschrift.",
+      "orgo:glaeubiger": "Antwort am 28.11.2026: Bei Stripe zieht Stripe als Gläubiger mit der eigenen Gläubiger-ID ein, nicht mit der des Vereins.",
+      "orgo:mandat": "Antwort am 28.11.2026: Teilweise. Orgo verwaltet keine eigenen Mandate. Über Stripe übernimmt Stripe die Mandatsverwaltung.",
+      "orgo:format08": "Antwort am 28.11.2026: Es gibt keine PAIN.008-Datei, also auch kein Schema pain.008.001.08.",
+      "orgo:folge": "Antwort am 28.11.2026: Teilweise. Orgo verwaltet keine Erst- und Folgelastschrift. Über Stripe übernimmt Stripe das.",
+      "orgo:direkt": "Antwort am 28.11.2026: Keine Datei für die Hausbank. Stripe zahlt die Beträge an den Verein aus.",
+      "orgo:rueck": "Antwort am 28.11.2026: Orgo verwaltet keine Rücklastschriften.",
+      "orgo:vorab": "Antwort am 28.11.2026: Teilweise. Orgo verschickt keine eigene Vorabankündigung. Über Stripe übernimmt Stripe das.",
+      "orgo:rechnung": "Antwort am 28.11.2026: Beiträge laufen über Online-Zahlung mit Stripe oder per Überweisung.",
       "digitalmembers:datei": "Antwort am 28.11.2026: SEPA-Lastschriften mit Gläubiger-ID, Mandaten und pain.008-Datei können sie noch nicht. SEPA steht auf der Liste, realistisch allenfalls in einem Jahr.",
       "digitalmembers:glaeubiger": "Antwort am 28.11.2026: Gläubiger-ID und SEPA-Lastschrift können sie noch nicht. Realistisch allenfalls in einem Jahr.",
       "digitalmembers:mandat": "Antwort am 28.11.2026: Mandate können sie noch nicht. Realistisch allenfalls in einem Jahr.",
@@ -344,11 +369,15 @@ const AREAS = [
       familie: ["ledenboek", "orgo", "easyverein", "sewobe", "kurabu", "bundaris", "vereinscloud", "vereinster", "meinverein", "netxp"],
       halb: ["ledenboek"]
     },
+    no: {
+      beitraege: ["orgo"]
+    },
     notes: {
       "ledenboek:abteilungen": "Gruppen und Ausschüsse sind beschrieben. Antwort am 28.11.2026: Jede Abteilung hat einen eigenen Beitrag, wer in zwei Abteilungen ist, zahlt beide.",
       "ledenboek:beitraege": "Antwort am 28.11.2026: Jede Abteilung hat einen eigenen Beitrag, und wer in zwei Abteilungen ist, zahlt beide Beiträge.",
       "ledenboek:familie": "Antwort am 28.11.2026: Ein Mitglied kann Zahler für die übrigen Mitglieder seines Haushalts sein.",
       "ledenboek:halb": "Antwort am 28.11.2026: Eine Preisregel am Beitrag, zum Beispiel 50 Prozent bei Eintritt ab dem 1. Juli. Die Regel legt man einmal an.",
+      "orgo:beitraege": "Antwort am 28.11.2026: Ein Beitrag, der sich aus den Sätzen mehrerer Abteilungen zusammensetzt, ist im Beitragsmodell nicht vorgesehen.",
       "orgo:abteilungen": "Familien, Gruppen und Sektionen sind dokumentiert. Ob das den Abteilungen eines Turnvereins entspricht, im Test prüfen.",
       "digitalmembers:abteilungen": "Gruppen entstehen aus Vereinsfeldern, zum Beispiel Aktiv und Passiv. Deutsche Sportabteilungen heißen dort nicht Abteilung.",
       "sewobe:familie": "Die Produktseite nennt Familien. Ob ein Zahler mehrere Personen bündelt, ist dort nicht ausgeführt.",
@@ -415,6 +444,9 @@ const AREAS = [
     partial: {
       verband: ["ledenboek"]
     },
+    no: {
+      verband: ["orgo"]
+    },
     notes: {
       "easyverein:verband": "DOSB-Statistik und LSB-Export als XML. Der Badische Sportbund ist nicht namentlich genannt.",
       "webling:verband": "LSB/DOSB-Export für die Mitgliedermeldung in Deutschland.",
@@ -426,6 +458,7 @@ const AREAS = [
       "meinverein:verband": "A- und B-Meldungen als Excel oder XML. Der Badische Sportbund ist nicht namentlich genannt.",
       "netxp:verband": "Assistent für die DOSB- und LSB-Bestandsmeldung, Datei ja.dat. Der Badische Sportbund ist nicht namentlich genannt.",
       "clubdesk:verband": "Belegt ist eine Schnittstelle zu nuLiga. Eine Bestandsmeldung an den LSB oder DOSB ist nicht belegt.",
+      "orgo:verband": "Antwort am 28.11.2026: Eine fertige Meldung für Landessportbünde bieten sie nicht an.",
       "digitalmembers:verband": "Antwort am 28.11.2026: Die Bestandsmeldung an den Badischen Sportbund passt heute nicht. Ob eine Datei für einen anderen Verband existiert, sagt die Antwort nicht.",
       "ledenboek:verband": "Antwort am 28.11.2026: Teilweise. Bestandsmeldung mit A- und B-Zahlen, Download als XML nach der DOSB-Schnittstelle und als Excel. Eine Person in zwei Abteilungen mit demselben Fachverband zählt einmal. Mit dem Badischen Sportbund ist die Datei noch nicht erprobt, einen anderen Landessportbund beliefern sie bisher nicht."
     }
@@ -452,6 +485,8 @@ const AREAS = [
       pauschale: ["ledenboek"]
     },
     notes: {
+      "orgo:pauschale": "Antwort am 28.11.2026: Die Übungsleiterpauschale wird als wichtiger Punkt genannt. Ob Orgo sie abbildet, sagt die Antwort nicht.",
+      "orgo:halle": "Antwort am 28.11.2026: Die Hallenbelegung wird als wichtiger Punkt genannt. Ob Orgo sie abbildet, sagt die Antwort nicht.",
       "digitalmembers:pauschale": "Antwort am 28.11.2026: Die Übungsleiterpauschale nach deutschem Steuerrecht passt heute nicht. Ob eine andere Abrechnung existiert, sagt die Antwort nicht.",
       "ledenboek:pauschale": "Antwort am 28.11.2026: Teilweise. Jahresübersicht der freigegebenen Stunden und Beträge, Warnung oberhalb von 3.300 Euro und 960 Euro, beide Grenzen einstellbar. Das ist eine Übersicht und keine steuerliche Abrechnung. Nach der Mail ergänzt.",
       "ledenboek:zeit": "Antwort am 28.11.2026: Übungsleiter tragen Stunden im Mitgliederportal ein, pro Gruppe und Datum. Der Vorstand gibt frei oder lehnt ab. Nach der Mail ergänzt.",
@@ -621,6 +656,7 @@ const AREAS = [
     notes: {
       "ledenboek:oberflaeche": "Deutsche Oberfläche. Herkunft und Buchhaltungslogik sind niederländisch.",
       "ledenboek:hilfe": "Antwort am 28.11.2026: Das Handbuch ist auf Deutsch, mitgliederbuch.de/so-funktioniert-es.",
+      "orgo:hilfe": "Antwort am 28.11.2026: Ein deutschsprachiges Handbuch wird als wichtiger Punkt genannt. Ob es eines gibt, sagt die Antwort nicht.",
       "orgo:oberflaeche": "Deutsche Seiten sind vorhanden. Eine deutsche Hilfe zum Lastschriftlauf ist nicht belegt.",
       "digitalmembers:hilfe": "Deutsche Dokumentation. Fachsprache daneben auch schweizerisch, etwa QR-Rechnung.",
       "meinverein:hilfe": "Die Funktionsseiten sind deutsch. Ein öffentliches Hilfecenter ist dort nicht belegt.",
@@ -733,8 +769,12 @@ const AREAS = [
     pending: {
       mandat: ["digitalmembers"]
     },
+    no: {
+      mandat: ["orgo"]
+    },
     notes: {
       "ledenboek:historie": "Antwort am 28.11.2026: Der Import liest Excel oder CSV, auch mit deutschen Spaltennamen wie Eintritt und Austritt. Abteilungen werden Gruppen. Vereinsfunktionen kommen als Rollen ohne Rechte mit. Nach der Mail ergänzt.",
+      "orgo:mandat": "Antwort am 28.11.2026: Die bestehenden ProWinner-Mandate lassen sich nicht unverändert übernehmen. Die Mitglieder müssten neue Mandate erteilen.",
       "digitalmembers:mandat": "Antwort am 28.11.2026: Mandate können sie noch nicht. Eine Übernahme von Mandatsreferenz und Datum ist damit heute nicht möglich.",
       "ledenboek:mandat": "Antwort am 28.11.2026: Mandatsreferenz, Datum der Unterschrift und die Art des Mandats kommen mit. Die Art wurde nach der Mail ergänzt.",
       "ledenboek:posten": "Antwort am 28.11.2026: Offene Posten aus Excel oder CSV werden offene Rechnungen, ohne Mail, danach kann man mahnen oder einziehen. Nach der Mail ergänzt.",
@@ -922,7 +962,7 @@ const AREAS = [
       ["schulung", "Schulung oder Einführung"]
     ],
     yes: {
-      deutsch: ["ledenboek", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
+      deutsch: ["orgo", "ledenboek", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
       telefon: ["easyverein", "sewobe", "vereinonline", "kurabu", "digitalmembers", "ledenboek", "clubway", "meinverein", "clubdesk", "netxp"],
       zeiten: ["easyverein", "sewobe", "ledenboek", "netxp"],
       mail: ["easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "ledenboek", "orgo", "clubway", "vereinster", "meinverein", "netxp"],
@@ -931,12 +971,23 @@ const AREAS = [
       schulung: ["sewobe", "ledenboek", "netxp"]
     },
     no: {
-      telefon: ["webling"]
+      telefon: ["webling", "vereinscloud"],
+      zeiten: ["vereinscloud"],
+      mail: ["vereinscloud"],
+      antwort: ["vereinscloud"],
+      schulung: ["vereinscloud"]
     },
     notes: {
       "ledenboek:deutsch": "Antwort am 28.11.2026: Sie antworten auf Deutsch. Die frühere Supportseite war niederländisch.",
       "ledenboek:hilfe": "Antwort am 28.11.2026: Handbuch unter mitgliederbuch.de/so-funktioniert-es, API-Dokumentation unter developers.mitgliederbuch.de/de.",
-      "orgo:deutsch": "Deutsche Produktseiten sind vorhanden. Das Kontaktformular und die Adresse contact@orgo.space stehen auf einer englischen Seite.",
+      "vereinscloud:deutsch": "Antwort am 29.11.2026: Die VereinsCloud wird nicht in Vollzeit betrieben. Die Anforderungen zum Support können sie nicht erfüllen.",
+      "vereinscloud:telefon": "Antwort am 29.11.2026: Die Anforderungen zum Support können sie nicht erfüllen, weil sie die VereinsCloud nicht in Vollzeit betreiben.",
+      "vereinscloud:zeiten": "Antwort am 29.11.2026: Die Anforderungen zum Support können sie nicht erfüllen.",
+      "vereinscloud:mail": "Antwort am 29.11.2026: Die Anforderungen zum Support können sie nicht erfüllen. Die 57 Fragen haben sie deshalb nicht beantwortet.",
+      "vereinscloud:hilfe": "Antwort am 29.11.2026: Die Anforderungen zum Support können sie nicht erfüllen. Ein öffentliches Handbuch war zuvor belegt.",
+      "vereinscloud:antwort": "Antwort am 29.11.2026: Die Anforderungen zum Support können sie nicht erfüllen.",
+      "vereinscloud:schulung": "Antwort am 29.11.2026: Die Anforderungen zum Support können sie nicht erfüllen.",
+      "orgo:deutsch": "Antwort am 28.11.2026: Die Antwort selbst ist auf Deutsch. Telefon und Uhrzeiten nennt sie nicht.",
       "orgo:mail": "Kontaktformular, ersatzweise contact@orgo.space. Telefon und Uhrzeiten sind nicht genannt.",
       "webling:telefon": "Im Impressum steht eine Telefonnummer. Supportanfragen sollen per E-Mail an support@webling.ch gehen.",
       "webling:mail": "E-Mail-Support ist im Preis enthalten. Eine Antwortfrist ist nicht genannt.",
