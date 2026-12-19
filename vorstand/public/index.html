@@ -84,6 +84,8 @@
     .yes { color: #166534; font-weight: 650; }
     .no { color: #9f1239; font-weight: 650; }
     .open { color: #b45309; }
+    .partial { color: #a16207; font-weight: 650; }
+    .pending { color: #1d4ed8; font-weight: 650; }
     .legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0 16px; }
     .legend span { font-size: 14px; }
     .mail-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 12px; }
@@ -106,12 +108,25 @@
 
   <div class="note">
     <strong>Erster Schritt sind die Ranglisten.</strong>
-    Kasse, Geschäftsstelle und IT haken an, was sie wollen, und geben jedem Block ein Gewicht. Die Gesamtliste zählt diese Gewichte zusammen. Abgewähltes zählt nicht mit. Niemand fällt heraus. Alle siebzehn geprüften Angebote stehen in jeder Rangliste. Die Blöcke folgen der Liste der notwendigen Funktionen, Stand 27. November 2026. Die Bestandsmeldung an den Verband ist darin der schwerste Block. Belege der einzelnen Zellen: 16. Oktober 2026, ergänzt am 27. November 2026, öffentliche Anbieterangaben, noch ohne eigenes Testkonto.
+    Kasse, Geschäftsstelle und IT haken an, was sie wollen, und geben jedem Block ein Gewicht. Die Gesamtliste zählt diese Gewichte zusammen. Abgewähltes zählt nicht mit. Niemand fällt heraus. Alle siebzehn geprüften Angebote stehen in jeder Rangliste. Die Blöcke folgen der Liste der notwendigen Funktionen, Stand 27. November 2026. Die Bestandsmeldung an den Verband ist darin der schwerste Block. Belege der einzelnen Zellen: 16. Oktober 2026, ergänzt am 27. November 2026, öffentliche Anbieterangaben. Die erste Anbieterantwort ist von Ledenboek am 28. November 2026. Noch ohne eigenes Testkonto.
   </div>
 
   <h2>Erster Schritt: Ranglisten</h2>
-  <p>Drei Angaben in den Tabellen. Nur „ja“ gibt einen Punkt. „Offen“ ist kein Nein: dazu steht auf den gesichteten Seiten nichts, ein Testkonto kann es noch zeigen.</p>
-  <p class="legend"><span class="yes">ja</span> auf den öffentlichen Seiten beschrieben <span class="no">nein</span> der Anbieter beschreibt, dass es das nicht gibt <span class="open">offen</span> auf den gesichteten Seiten nicht gefunden</p>
+  <p>Nur „ja“ gibt einen Punkt. „Teilweise“ und „bald“ geben keinen Punkt. „Offen“ heißt, weder die gesichteten Seiten noch eine Antwort sagen etwas dazu.</p>
+  <p class="legend"><span class="yes">ja</span> beschrieben oder vom Anbieter bestätigt <span class="partial">teilweise</span> der Anbieter bestätigt nur einen Teil <span class="pending">bald</span> angekündigt, heute noch nicht da <span class="no">nein</span> der Anbieter beschreibt, dass es das nicht gibt <span class="open">offen</span> nicht gefunden und nicht beantwortet</p>
+  <h2>Antworten auf die Fragen vom 27. November 2026</h2>
+  <table>
+    <thead><tr><th>Anbieter</th><th>Antwort</th><th>Dauer</th><th>Wie die Antwort ausfiel</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Ledenboek</td>
+        <td>28.11.2026</td>
+        <td>1 Tag</td>
+        <td>Die Antwort geht die Fragen der Reihe nach durch, schreibt bei zwei Punkten „teilweise“ und markiert, was erst nach der Mail ergänzt wurde. Ein Testzugang für 30 Tage ist angeboten. Nicht vollständig bestätigt sind die Bestandsmeldung für den Badischen Sportbund, eine Lastschrift für mehrere Personen, die Abrechnung der Übungsleiterpauschale und die Beschränkung der Abteilungsrolle. Die App ist eingereicht und noch nicht freigegeben.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="muted">Weitere Antworten kommen in diese Tabelle, sobald sie eingetragen sind. Die Fragen gingen am 27. November 2026 raus.</p>
   <div class="role-jump">
     <a href="#liste-kasse">Kasse</a>
     <a href="#liste-geschaeft">Geschäftsstelle</a>
@@ -194,34 +209,54 @@ const AREAS = [
       ["mahnsperre", "Mahnsperre"]
     ],
     yes: {
-      glaeubiger: ["easyverein", "webling", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinster", "clubdesk", "netxp"],
+      glaeubiger: ["ledenboek", "easyverein", "webling", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinster", "clubdesk", "netxp"],
       mandat: ["webling", "sewobe", "ledenboek", "kurabu", "vereinonline", "bundaris", "campai", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "netxp"],
-      eltern: ["webling", "sewobe", "clubway", "netxp"],
+      eltern: ["ledenboek", "webling", "sewobe", "clubway", "netxp"],
       datei: ["easyverein", "webling", "sewobe", "vereinonline", "bundaris", "kurabu", "ledenboek", "clubway", "vereinscloud", "vereinster", "clubdesk"],
-      format08: ["easyverein", "bundaris"],
-      folge: ["bundaris"],
-      einmal: ["webling", "meinverein", "sportmember"],
-      sammel: ["easyverein", "webling", "sewobe", "vereinonline", "clubway", "vereinster", "meinverein", "netxp"],
+      format08: ["ledenboek", "easyverein", "bundaris"],
+      folge: ["ledenboek", "bundaris"],
+      einmal: ["ledenboek", "webling", "meinverein", "sportmember"],
+      sammel: ["ledenboek", "easyverein", "webling", "sewobe", "vereinonline", "clubway", "vereinster", "meinverein", "netxp"],
       direkt: ["sewobe", "vereinonline", "clubway", "meinverein", "netxp"],
-      rueck: ["sewobe", "kurabu", "easyverein", "campai", "netxp"],
-      gebuehr: ["sewobe", "campai", "kurabu"],
+      rueck: ["ledenboek", "sewobe", "kurabu", "easyverein", "campai", "netxp"],
+      gebuehr: ["ledenboek", "sewobe", "campai", "kurabu"],
       auszug: ["webling", "bundaris", "sewobe", "kurabu", "ledenboek", "vereinonline", "clubway", "meinverein", "clubdesk", "netxp"],
       familie: ["bundaris"],
-      pruefung: ["bundaris", "sewobe"],
-      vorab: ["bundaris", "vereinonline", "meinverein"],
-      rechnung: ["easyverein", "webling", "campai", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "meinverein", "clubdesk", "netxp"],
-      dauerauftrag: [],
-      mahnsperre: []
+      pruefung: ["ledenboek", "bundaris", "sewobe"],
+      vorab: ["ledenboek", "bundaris", "vereinonline", "meinverein"],
+      rechnung: ["ledenboek", "easyverein", "webling", "campai", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "meinverein", "clubdesk", "netxp"],
+      dauerauftrag: ["ledenboek"],
+      mahnsperre: ["ledenboek"]
     },
     no: {
       folge: ["vereinonline"],
       datei: ["meinverein"],
+      direkt: ["ledenboek"],
       rueck: ["webling"]
+    },
+    partial: {
+      familie: ["ledenboek"]
     },
     notes: {
       "bundaris:glaeubiger": "pain.008 setzt die Gläubiger-ID voraus. Ein eigenes Eingabefeld ist auf der Funktionsseite nicht beschrieben.",
       "sewobe:format08": "Die Hilfe nennt für deutsche Konten noch pain.008.001.02, nicht .001.08.",
       "vereinonline:folge": "Der Anbieter schreibt, Lastschriften werden immer als erstmalig gekennzeichnet.",
+      "ledenboek:glaeubiger": "Antwort am 28.11.2026: Die Gläubiger-ID wird einmal hinterlegt und steht in jeder SEPA-Datei. Bei Mollie zieht Mollie mit der eigenen Gläubiger-ID ein.",
+      "ledenboek:datei": "Antwort am 28.11.2026: Die SEPA-Datei wird auf Anfrage freigeschaltet. Standard ist Mollie, das einzieht und 2 Prozent je Zahlung berechnet, dazu die Gebühren von Mollie.",
+      "ledenboek:eltern": "Antwort am 28.11.2026: Ein abweichender Kontoinhaber, etwa ein Elternteil, steht als Zahlungspflichtiger in der Datei. Der Verwendungszweck nennt das Mitglied.",
+      "ledenboek:format08": "Antwort am 28.11.2026: Die Datei ist pain.008.001.08, für deutsche Vereine die Voreinstellung. pain.008.001.02 bleibt wählbar. Nach der Mail ergänzt.",
+      "ledenboek:folge": "Antwort am 28.11.2026: Die erste Lastschrift eines Mandats geht als FRST, jede weitere als RCUR. Bei Mollie regelt Mollie das.",
+      "ledenboek:einmal": "Antwort am 28.11.2026: Eine Einmallastschrift stellt man pro Mitglied ein, nicht pro Lauf.",
+      "ledenboek:sammel": "Antwort am 28.11.2026: Pro Lauf wählt man Sammelbuchung oder Einzelbuchungen. Nach der Mail ergänzt.",
+      "ledenboek:direkt": "Antwort am 28.11.2026: Die SEPA-Datei reicht der Verein selbst bei der eigenen Bank ein. Bei Mollie zieht Mollie in den Niederlanden ein und zahlt auf das Vereinskonto aus.",
+      "ledenboek:rueck": "Antwort am 28.11.2026: Nach einer Rücklastschrift steht die Rechnung wieder offen, der Kassierer bekommt eine Mail. Erneut einziehen oder anders bezahlen lassen ist möglich.",
+      "ledenboek:gebuehr": "Antwort am 28.11.2026: Eine Gebühr je Rücklastschrift bleibt als eigene offene Rechnung beim Mitglied. Nach der Mail ergänzt.",
+      "ledenboek:familie": "Antwort am 28.11.2026: Teilweise. Ein Hauptmitglied kann für den Haushalt zahlen, auf einer Rechnung mit einer Zeile pro Person. Mehrere eigenständige Mitglieder werden nicht zu einer Lastschrift zusammengefasst.",
+      "ledenboek:pruefung": "Antwort am 28.11.2026: Beim Anlegen wählt man Mitglieder und Rechnungen, prüft den Lauf und kann bis zum Herunterladen einzelne Posten herausnehmen. Das Herausnehmen wurde nach der Mail ergänzt.",
+      "ledenboek:vorab": "Antwort am 28.11.2026: Bei Mollie automatisch, standardmäßig 14 Tage vorher, einstellbar von 1 bis 60 Tagen. Bei der SEPA-Datei geht die Vorabankündigung mit einem Klick an alle Mitglieder des Laufs. Nach der Mail ergänzt.",
+      "ledenboek:rechnung": "Antwort am 28.11.2026: Pro Mitglied legt man fest, ob es per Lastschrift oder per Rechnung zahlt.",
+      "ledenboek:dauerauftrag": "Antwort am 28.11.2026: Wer kein Mandat hat, bleibt außerhalb des Laufs. Eingehende Überweisungen aus MT940 oder CAMT ordnet Ledenboek über Verwendungszweck und IBAN zu. Das Wort Dauerauftrag steht in der Antwort nicht.",
+      "ledenboek:mahnsperre": "Antwort am 28.11.2026: Auf der Mitgliederkarte setzt man eine Mahnsperre. Dieses Mitglied bekommt keine Zahlungserinnerung, die Rechnungen laufen weiter. Nach der Mail ergänzt.",
       "webling:rueck": "Beschrieben ist ein manuelles Umbuchen und eine neue Rechnung, keine automatische Zuordnung.",
       "campai:datei": "Belegt sind Lastschrift und Rücklastschrift-Assistent. Das Dateiformat PAIN.008 ist nicht genannt.",
       "orgo:datei": "Zahlungen laufen über Stripe. Eine PAIN.008-Datei für die Hausbank ist nicht belegt.",
@@ -268,12 +303,15 @@ const AREAS = [
     ],
     yes: {
       abteilungen: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "sportmember", "netxp"],
-      beitraege: ["easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "sportmember", "netxp"],
-      familie: ["orgo", "easyverein", "sewobe", "kurabu", "bundaris", "vereinscloud", "vereinster", "meinverein", "netxp"],
-      halb: []
+      beitraege: ["ledenboek", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "sportmember", "netxp"],
+      familie: ["ledenboek", "orgo", "easyverein", "sewobe", "kurabu", "bundaris", "vereinscloud", "vereinster", "meinverein", "netxp"],
+      halb: ["ledenboek"]
     },
     notes: {
-      "ledenboek:abteilungen": "Gruppen und Ausschüsse sind beschrieben. Einen Familienzahler nennt die gesichtete Seite nicht.",
+      "ledenboek:abteilungen": "Gruppen und Ausschüsse sind beschrieben. Antwort am 28.11.2026: Jede Abteilung hat einen eigenen Beitrag, wer in zwei Abteilungen ist, zahlt beide.",
+      "ledenboek:beitraege": "Antwort am 28.11.2026: Jede Abteilung hat einen eigenen Beitrag, und wer in zwei Abteilungen ist, zahlt beide Beiträge.",
+      "ledenboek:familie": "Antwort am 28.11.2026: Ein Mitglied kann Zahler für die übrigen Mitglieder seines Haushalts sein.",
+      "ledenboek:halb": "Antwort am 28.11.2026: Eine Preisregel am Beitrag, zum Beispiel 50 Prozent bei Eintritt ab dem 1. Juli. Die Regel legt man einmal an.",
       "orgo:abteilungen": "Familien, Gruppen und Sektionen sind dokumentiert. Ob das den Abteilungen eines Turnvereins entspricht, im Test prüfen.",
       "digitalmembers:abteilungen": "Gruppen entstehen aus Vereinsfeldern, zum Beispiel Aktiv und Passiv. Deutsche Sportabteilungen heißen dort nicht Abteilung.",
       "sewobe:familie": "Die Produktseite nennt Familien. Ob ein Zahler mehrere Personen bündelt, ist dort nicht ausgeführt.",
@@ -309,11 +347,14 @@ const AREAS = [
     ],
     yes: {
       adress: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
-      austritt: ["easyverein", "vereinster", "meinverein", "netxp"],
-      ehrung: ["easyverein", "vereinster"],
-      funktion: ["campai", "sewobe", "vereinster"]
+      austritt: ["ledenboek", "easyverein", "vereinster", "meinverein", "netxp"],
+      ehrung: ["ledenboek", "easyverein", "vereinster"],
+      funktion: ["ledenboek", "campai", "sewobe", "vereinster"]
     },
     notes: {
+      "ledenboek:austritt": "Antwort am 28.11.2026: Ein ausgetretenes Mitglied bleibt im Bestand und kommt nicht mehr in den Beitragslauf.",
+      "ledenboek:ehrung": "Antwort am 28.11.2026: Ehrungen stehen auf der Mitgliederkarte mit Bezeichnung, Datum und Bemerkung. Eine Jahresliste gibt es mit Export nach Excel. Nach der Mail ergänzt.",
+      "ledenboek:funktion": "Antwort am 28.11.2026: Funktionen wie Vorstand gelten für den ganzen Verein. Übungsleiter oder Abteilungsleitung hängen an einer Gruppe.",
       "easyverein:ehrung": "Die Startseite nennt Jubiläen und eine Erinnerung daran. Eine eigene Ehrungsliste mit Urkunde ist nicht beschrieben.",
       "vereinster:ehrung": "Mitgliedsjubiläen nach Vereinsjahren erscheinen im Dashboard.",
       "vereinster:austritt": "Beitritts- und Austrittsdaten sind genannt.",
@@ -334,6 +375,9 @@ const AREAS = [
     yes: {
       verband: ["easyverein", "webling", "campai", "kurabu", "clubway", "vereinscloud", "vereinster", "meinverein", "netxp"]
     },
+    partial: {
+      verband: ["ledenboek"]
+    },
     notes: {
       "easyverein:verband": "DOSB-Statistik und LSB-Export als XML. Der Badische Sportbund ist nicht namentlich genannt.",
       "webling:verband": "LSB/DOSB-Export für die Mitgliedermeldung in Deutschland.",
@@ -344,7 +388,8 @@ const AREAS = [
       "vereinster:verband": "DOSB-XML nur im Tarif Organisation. Der veröffentlichte Tarif endet bei 1.000 Mitgliedern, der Verein hat etwa 1.400.",
       "meinverein:verband": "A- und B-Meldungen als Excel oder XML. Der Badische Sportbund ist nicht namentlich genannt.",
       "netxp:verband": "Assistent für die DOSB- und LSB-Bestandsmeldung, Datei ja.dat. Der Badische Sportbund ist nicht namentlich genannt.",
-      "clubdesk:verband": "Belegt ist eine Schnittstelle zu nuLiga. Eine Bestandsmeldung an den LSB oder DOSB ist nicht belegt."
+      "clubdesk:verband": "Belegt ist eine Schnittstelle zu nuLiga. Eine Bestandsmeldung an den LSB oder DOSB ist nicht belegt.",
+      "ledenboek:verband": "Antwort am 28.11.2026: Teilweise. Bestandsmeldung mit A- und B-Zahlen, Download als XML nach der DOSB-Schnittstelle und als Excel. Eine Person in zwei Abteilungen mit demselben Fachverband zählt einmal. Mit dem Badischen Sportbund ist die Datei noch nicht erprobt, einen anderen Landessportbund beliefern sie bisher nicht."
     }
   },
   {
@@ -360,12 +405,20 @@ const AREAS = [
     ],
     yes: {
       pauschale: ["kurabu", "campai"],
-      zeit: ["kurabu", "campai", "sewobe"],
-      kurse: ["campai", "clubway", "vereinonline"],
-      halle: ["sewobe"],
-      gruppen: ["sewobe", "sportmember", "kurabu"]
+      zeit: ["ledenboek", "kurabu", "campai", "sewobe"],
+      kurse: ["ledenboek", "campai", "clubway", "vereinonline"],
+      halle: ["ledenboek", "sewobe"],
+      gruppen: ["ledenboek", "sewobe", "sportmember", "kurabu"]
+    },
+    partial: {
+      pauschale: ["ledenboek"]
     },
     notes: {
+      "ledenboek:pauschale": "Antwort am 28.11.2026: Teilweise. Jahresübersicht der freigegebenen Stunden und Beträge, Warnung oberhalb von 3.300 Euro und 960 Euro, beide Grenzen einstellbar. Das ist eine Übersicht und keine steuerliche Abrechnung. Nach der Mail ergänzt.",
+      "ledenboek:zeit": "Antwort am 28.11.2026: Übungsleiter tragen Stunden im Mitgliederportal ein, pro Gruppe und Datum. Der Vorstand gibt frei oder lehnt ab. Nach der Mail ergänzt.",
+      "ledenboek:kurse": "Antwort am 28.11.2026: Veranstaltung mit Termin, Teilnehmerzahl, Beitrag, Warteliste und einem Kursleiter aus den Mitgliedern. Nach der Mail ergänzt.",
+      "ledenboek:halle": "Antwort am 28.11.2026: Hallen und Plätze im Kalender, auch als Serie. Eine Doppelbelegung wird abgelehnt.",
+      "ledenboek:gruppen": "Antwort am 28.11.2026: Eine Trainingsgruppe hängt an ihrer Abteilung, mit eigener Leitung und eigener Mitgliederliste.",
       "kurabu:pauschale": "Übungsleiterpauschale und Ehrenamtspauschale mit Jahresgrenze, Stunden in der App oder im Browser.",
       "kurabu:zeit": "Stunden erfasst die Übungsleitung selbst. Aus einem abgeschlossenen Training wird eine abrechenbare Stunde.",
       "campai:pauschale": "Stunden, Pauschalen, Fahrten und Auslagen, mit Freibetrag für die Übungsleiterpauschale.",
@@ -390,10 +443,12 @@ const AREAS = [
       ["email", "E-Mail an einzelne oder an alle"]
     ],
     yes: {
-      brief: ["netxp", "vereinster", "meinverein"],
-      email: ["easyverein", "webling", "campai", "sewobe", "meinverein", "netxp", "clubway", "vereinster", "vereinonline"]
+      brief: ["ledenboek", "netxp", "vereinster", "meinverein"],
+      email: ["ledenboek", "easyverein", "webling", "campai", "sewobe", "meinverein", "netxp", "clubway", "vereinster", "vereinonline"]
     },
     notes: {
+      "ledenboek:brief": "Antwort am 28.11.2026: Serienbrief mit Platzhaltern als PDF, eine Seite pro Mitglied, DIN 5008. Eine Word-Datei gibt es nicht, dafür den Excel-Export. Nach der Mail ergänzt.",
+      "ledenboek:email": "Antwort am 28.11.2026: E-Mail an eine Person, an eine Gruppe oder Abteilung und an alle Mitglieder mit Adresse.",
       "netxp:brief": "Serienbriefe, Serien-E-Mails und SMS sind auf der Startseite genannt.",
       "netxp:email": "Serien-E-Mails an Mitglieder.",
       "vereinster:brief": "Serienbrief und PDF-Export ab dem Pro-Tarif.",
@@ -414,11 +469,14 @@ const AREAS = [
       ["selbst", "Adresse und Bank selbst ändern"]
     ],
     yes: {
-      antrag: ["easyverein", "webling", "campai", "sewobe", "vereinonline", "meinverein", "clubdesk", "vereinscloud", "vereinster", "netxp"],
-      signatur: ["campai"],
-      selbst: ["webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"]
+      antrag: ["ledenboek", "easyverein", "webling", "campai", "sewobe", "vereinonline", "meinverein", "clubdesk", "vereinscloud", "vereinster", "netxp"],
+      signatur: ["ledenboek", "campai"],
+      selbst: ["ledenboek", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"]
     },
     notes: {
+      "ledenboek:antrag": "Antwort am 28.11.2026: Das Formular bindet man mit einem Code auf der eigenen Website ein. Auf Wunsch wird der Antrag erst nach Freigabe zur Mitgliedschaft.",
+      "ledenboek:signatur": "Antwort am 28.11.2026: Bei der SEPA-Datei unterschreibt das Mitglied das Mandat digital über einen Link. Gespeichert werden Referenz, Zeitpunkt und Wortlaut. Bei Mollie stimmt der Antragsteller im Formular zu.",
+      "ledenboek:selbst": "Antwort am 28.11.2026: Die Adresse ändert das Mitglied im Portal sofort, über das Formular auf der Website erst nach Freigabe. Für eine neue Bankverbindung unterschreibt es online ein neues Mandat.",
       "campai:signatur": "Die SEPA-Lastschrift im Online-Antrag übernimmt Signatur, Datum und Mandatsreferenz. So beschrieben am 22. September 2026 auf den Anbieterseiten.",
       "campai:antrag": "Digitaler Mitgliedsantrag, auch für Familien.",
       "easyverein:antrag": "Mitgliedsanträge gehen in der Software ein. Eine digitale Unterschrift unter dem SEPA-Mandat ist auf der Startseite nicht genannt.",
@@ -446,11 +504,14 @@ const AREAS = [
     ],
     yes: {
       mitglieder: ["ledenboek", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "kurabu", "bundaris", "vereinscloud", "vereinster", "netxp", "meinverein"],
-      ehrung: ["easyverein", "vereinster"],
-      geburtstag: ["easyverein"],
-      statistik: ["vereinscloud"]
+      ehrung: ["ledenboek", "easyverein", "vereinster"],
+      geburtstag: ["ledenboek", "easyverein"],
+      statistik: ["ledenboek", "vereinscloud"]
     },
     notes: {
+      "ledenboek:ehrung": "Antwort am 28.11.2026: Unter Jubiläen und Geburtstage wählt man ein Jahr und sieht 10, 25, 40, 50 Jahre oder länger, mit Export nach Excel. Nach der Mail ergänzt.",
+      "ledenboek:geburtstag": "Antwort am 28.11.2026: Auf derselben Seite stehen die runden Geburtstage des gewählten Jahres. Nach der Mail ergänzt.",
+      "ledenboek:statistik": "Antwort am 28.11.2026: Verlauf der Mitgliederzahl über die Jahre und die Altersstruktur. Die Altersstruktur wurde nach der Mail ergänzt.",
       "easyverein:geburtstag": "Geburtstage und Jubiläen lassen sich in der Übersicht einblenden, auf Wunsch mit E-Mail.",
       "easyverein:ehrung": "Jubiläen sind genannt. Eine fertige Ehrungsliste nach Vereinsjahren ist nicht als eigener Bericht beschrieben.",
       "easyverein:statistik": "Filter nach Eintrittsdatum und Alter sind beschrieben. Ein fertiger Bericht zur Altersstruktur ist nicht genannt.",
@@ -472,13 +533,18 @@ const AREAS = [
     yes: {
       rollen: ["ledenboek", "orgo", "easyverein", "webling", "campai", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
       sparte: ["easyverein", "sewobe", "kurabu", "vereinscloud"],
-      portal: ["webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
+      portal: ["ledenboek", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
       lesen: ["ledenboek", "orgo", "easyverein", "digitalmembers", "kurabu", "clubway"]
     },
     no: {
       lesen: ["campai"]
     },
+    partial: {
+      sparte: ["ledenboek"]
+    },
     notes: {
+      "ledenboek:sparte": "Antwort am 28.11.2026: Teilweise. Eine Rolle sieht nur die eigene Abteilung bei Mitgliedern, Gruppen, Export, Rechnungen, Veranstaltungen, Newsletter, Anwesenheit und Listen. Beitragsläufe, Lastschriftläufe, Mandate und Bankumsätze sind noch nicht beschränkt. Nach der Mail ergänzt.",
+      "ledenboek:portal": "Antwort am 28.11.2026: Im Mitgliederportal sieht ein Mitglied nur die eigenen Daten.",
       "easyverein:sparte": "In der Dachverbandslösung sehen Abteilungsverwalter die anderen Abteilungen nicht. Jede Abteilung braucht eine eigene Lizenz.",
       "sewobe:sparte": "Bei der Zuordnung einer Abteilung werden Adressrechte mit vergeben.",
       "kurabu:sparte": "Das Rechtemanagement legt fest, welche Abteilungen eine Rolle sieht und bearbeitet.",
@@ -507,10 +573,11 @@ const AREAS = [
     ],
     yes: {
       oberflaeche: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
-      hilfe: ["easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "clubdesk", "sportmember", "netxp"]
+      hilfe: ["ledenboek", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "clubdesk", "sportmember", "netxp"]
     },
     notes: {
       "ledenboek:oberflaeche": "Deutsche Oberfläche. Herkunft und Buchhaltungslogik sind niederländisch.",
+      "ledenboek:hilfe": "Antwort am 28.11.2026: Das Handbuch ist auf Deutsch, mitgliederbuch.de/so-funktioniert-es.",
       "orgo:oberflaeche": "Deutsche Seiten sind vorhanden. Eine deutsche Hilfe zum Lastschriftlauf ist nicht belegt.",
       "digitalmembers:hilfe": "Deutsche Dokumentation. Fachsprache daneben auch schweizerisch, etwa QR-Rechnung.",
       "meinverein:hilfe": "Die Funktionsseiten sind deutsch. Ein öffentliches Hilfecenter ist dort nicht belegt.",
@@ -534,14 +601,21 @@ const AREAS = [
       browser: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
       gleichzeitig: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
       app: ["easyverein", "campai", "kurabu", "clubway", "vereinscloud", "meinverein", "sportmember", "sewobe"],
-      anwesenheit: ["sewobe", "clubway", "sportmember"],
-      buchung: ["campai", "clubway", "vereinonline", "vereinscloud", "sportmember"],
-      karte: ["sportmember", "orgo"]
+      anwesenheit: ["ledenboek", "sewobe", "clubway", "sportmember"],
+      buchung: ["ledenboek", "campai", "clubway", "vereinonline", "vereinscloud", "sportmember"],
+      karte: ["ledenboek", "sportmember", "orgo"]
     },
     no: {
       app: ["webling"]
     },
+    pending: {
+      app: ["ledenboek"]
+    },
     notes: {
+      "ledenboek:app": "Antwort am 28.11.2026: Die App für iPhone und Android ist bei Apple und Google eingereicht und wartet auf die Freigabe. Bis dahin läuft alles im Browser auf dem Smartphone.",
+      "ledenboek:anwesenheit": "Antwort am 28.11.2026: Der Übungsleiter hakt die Anwesenheit am eigenen Smartphone ab. Nach der Mail ergänzt.",
+      "ledenboek:buchung": "Antwort am 28.11.2026: Kurse und Plätze buchen Mitglieder online, die Buchung steht sofort beim Verein.",
+      "ledenboek:karte": "Antwort am 28.11.2026: Über Mollie, Kreditkarte und PayPal, wenn PayPal im Mollie-Konto aktiv ist. Mollie zahlt auf das Vereinskonto aus. Es gelten die 2 Prozent.",
       "webling:app": "Webling nennt die Arbeit im Browser und ausdrücklich keine eigene App.",
       "ledenboek:browser": "Webanwendung, Server bei Hetzner in Deutschland.",
       "vereinster:app": "Eine eigene App ist auf den Seiten des Anbieters nicht als Leistung genannt.",
@@ -572,11 +646,17 @@ const AREAS = [
       ["inklusive", "Funktionen im Grundpreis"]
     ],
     yes: {
-      staffel: ["easyverein", "webling", "campai", "sewobe", "meinverein", "clubdesk", "vereinster"],
+      staffel: ["ledenboek", "easyverein", "webling", "campai", "sewobe", "meinverein", "clubdesk", "vereinster"],
       modul: ["clubway", "netxp", "sewobe"],
-      inklusive: ["meinverein"]
+      inklusive: ["ledenboek", "meinverein"]
+    },
+    no: {
+      modul: ["ledenboek"]
     },
     notes: {
+      "ledenboek:staffel": "Antwort am 28.11.2026: Ab 501 Mitgliedern 543 Euro pro Jahr inklusive Mehrwertsteuer, ohne Obergrenze. Über vier Jahre 2.172 Euro. Darunter 99, 179, 299 und 449 Euro bis 500 Mitglieder.",
+      "ledenboek:modul": "Antwort am 28.11.2026: Keine. Alle Funktionen sind in jedem Abonnement enthalten.",
+      "ledenboek:inklusive": "Antwort am 28.11.2026: Alle Funktionen sind enthalten. Einrichtungskosten gibt es nicht, der Import aus ProWinner ist kostenlos. Dazu kommen nur die Gebühren bei Zahlungen über Mollie.",
       "easyverein:staffel": "Der Preis steigt mit der Mitgliederzahl.",
       "webling:staffel": "Abrechnung nach Adressen, nicht nach Benutzern.",
       "campai:staffel": "Der Einstieg ist nach Mitgliederzahl gestaffelt.",
@@ -601,12 +681,16 @@ const AREAS = [
       ["notiz", "Notizen, Ehrungen, Sonderkündigung"]
     ],
     yes: {
-      historie: [],
-      mandat: [],
-      posten: [],
-      notiz: []
+      historie: ["ledenboek"],
+      mandat: ["ledenboek"],
+      posten: ["ledenboek"],
+      notiz: ["ledenboek"]
     },
     notes: {
+      "ledenboek:historie": "Antwort am 28.11.2026: Der Import liest Excel oder CSV, auch mit deutschen Spaltennamen wie Eintritt und Austritt. Abteilungen werden Gruppen. Vereinsfunktionen kommen als Rollen ohne Rechte mit. Nach der Mail ergänzt.",
+      "ledenboek:mandat": "Antwort am 28.11.2026: Mandatsreferenz, Datum der Unterschrift und die Art des Mandats kommen mit. Die Art wurde nach der Mail ergänzt.",
+      "ledenboek:posten": "Antwort am 28.11.2026: Offene Posten aus Excel oder CSV werden offene Rechnungen, ohne Mail, danach kann man mahnen oder einziehen. Nach der Mail ergänzt.",
+      "ledenboek:notiz": "Antwort am 28.11.2026: Notizen, Ehrungen und Vermerke kommen als eigene Felder mit. Eine Sonderkündigung ist in der Antwort nicht eigens genannt.",
       "netxp:historie": "Der Import von Mitgliedern als CSV ist beschrieben und als Einrichtung kostenlos angeboten. Ein verlustfreier Satz aus ProWinner mit Historie ist nicht belegt.",
       "easyverein:mandat": "Ob Mandatsreferenz und Datum aus einem Fremdbestand erhalten bleiben, steht auf den gesichteten Seiten nicht."
     }
@@ -719,7 +803,7 @@ const AREAS = [
       doku: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "vereinonline", "kurabu", "bundaris", "clubway", "sportmember", "netxp"],
       lesen: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "clubway", "sportmember", "netxp"],
       schreiben: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "clubway", "sportmember", "netxp"],
-      webhooks: ["orgo", "campai", "digitalmembers"],
+      webhooks: ["ledenboek", "orgo", "campai", "digitalmembers"],
       spec: ["ledenboek", "campai", "digitalmembers"],
       mcp: ["ledenboek", "orgo"],
       nocode: ["orgo", "webling", "digitalmembers", "vereinonline", "bundaris"],
@@ -733,11 +817,13 @@ const AREAS = [
       webhooks: ["meinverein"],
       spec: ["meinverein"],
       mcp: ["meinverein"],
-      nocode: ["meinverein"],
+      nocode: ["meinverein", "ledenboek"],
       rechte: ["meinverein", "campai"],
       sandbox: ["meinverein"]
     },
     notes: {
+      "ledenboek:webhooks": "Antwort am 28.11.2026: Signierte Webhooks bei Eintritt, Änderung, Austritt, neuer Rechnung, Zahlung und überfälliger Rechnung. developers.mitgliederbuch.de/de/webhooks.",
+      "ledenboek:nocode": "Antwort am 28.11.2026: Eine fertige Verbindung zu n8n oder Zapier gibt es nicht. Mit der REST-API und den Webhooks bindet man Ledenboek dort direkt an. Für WordPress gibt es Einbettungscodes, aber kein Plugin.",
       "sewobe:doku": "Eine REST-API ist beschrieben. Die Endpoint-Liste gibt es nur auf Anfrage beim Anbieter.",
       "sewobe:lesen": "Beschrieben ist das Auslesen mitgliedsbezogener Daten für Portale und Apps.",
       "sewobe:schreiben": "Beschrieben ist die automatisierte Anlage von Kontakten und Beitragspositionen.",
@@ -788,11 +874,11 @@ const AREAS = [
       ["schulung", "Schulung oder Einführung"]
     ],
     yes: {
-      deutsch: ["easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
+      deutsch: ["ledenboek", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
       telefon: ["easyverein", "sewobe", "vereinonline", "kurabu", "digitalmembers", "ledenboek", "clubway", "meinverein", "clubdesk", "netxp"],
       zeiten: ["easyverein", "sewobe", "ledenboek", "netxp"],
       mail: ["easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "ledenboek", "orgo", "clubway", "vereinster", "meinverein", "netxp"],
-      hilfe: ["easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "clubdesk", "sportmember", "netxp"],
+      hilfe: ["ledenboek", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "clubdesk", "sportmember", "netxp"],
       antwort: ["easyverein", "kurabu", "bundaris", "ledenboek", "netxp"],
       schulung: ["sewobe", "ledenboek", "netxp"]
     },
@@ -800,6 +886,8 @@ const AREAS = [
       telefon: ["webling"]
     },
     notes: {
+      "ledenboek:deutsch": "Antwort am 28.11.2026: Sie antworten auf Deutsch. Die frühere Supportseite war niederländisch.",
+      "ledenboek:hilfe": "Antwort am 28.11.2026: Handbuch unter mitgliederbuch.de/so-funktioniert-es, API-Dokumentation unter developers.mitgliederbuch.de/de.",
       "orgo:deutsch": "Deutsche Produktseiten sind vorhanden. Das Kontaktformular und die Adresse contact@orgo.space stehen auf einer englischen Seite.",
       "orgo:mail": "Kontaktformular, ersatzweise contact@orgo.space. Telefon und Uhrzeiten sind nicht genannt.",
       "webling:telefon": "Im Impressum steht eine Telefonnummer. Supportanfragen sollen per E-Mail an support@webling.ch gehen.",
@@ -893,9 +981,14 @@ function hasFeature(area, offerId, featureId) {
 function deniesFeature(area, offerId, featureId) {
   return Boolean(area.no && area.no[featureId] && area.no[featureId].includes(offerId));
 }
+function listed(area, key, offerId, featureId) {
+  return Boolean(area[key] && area[key][featureId] && area[key][featureId].includes(offerId));
+}
 function cellState(area, offerId, featureId) {
   if (hasFeature(area, offerId, featureId)) return "yes";
   if (deniesFeature(area, offerId, featureId)) return "no";
+  if (listed(area, "partial", offerId, featureId)) return "partial";
+  if (listed(area, "pending", offerId, featureId)) return "pending";
   return "open";
 }
 function points(area, offerId) {
@@ -967,20 +1060,25 @@ function areaBlock(area) {
   }).join("");
   const weight = weights[area.id];
   const weightRow = `<div class="weights"><span>Gewicht</span><button type="button" data-area="${area.id}" data-delta="-5" ${weight <= 0 ? "disabled" : ""}>−5</button><b>${weight}</b><button type="button" data-area="${area.id}" data-delta="5" ${weight >= 100 ? "disabled" : ""}>+5</button></div>`;
-  const intro = `<section class="ko"><h3>${escapeHtml(area.title)} <span class="muted">${selected.length} von ${area.features.length} Merkmalen</span></h3>${weightRow}<p class="muted">Angehakt zählt mit. Punkte gibt nur „ja“. „Offen“ ist auf den gesichteten Seiten nicht gefunden.</p>${toggles}`;
+  const intro = `<section class="ko"><h3>${escapeHtml(area.title)} <span class="muted">${selected.length} von ${area.features.length} Merkmalen</span></h3>${weightRow}<p class="muted">Angehakt zählt mit. Punkte gibt nur „ja“. Teilweise und bald zählen nicht.</p>${toggles}`;
   if (!selected.length) return `${intro}<p class="muted">Kein Merkmal angehakt. Die Rangliste erscheint, sobald mindestens eines an ist.</p></section>`;
   const head = selected.map((feature) => `<th title="${escapeHtml(feature[1])}">${escapeHtml(feature[1])}</th>`).join("");
   const body = ranked(area).map((offer) => {
     const cells = selected.map((feature) => {
       const state = cellState(area, offer.id, feature[0]);
-      const label = state === "yes" ? "ja" : state === "no" ? "nein" : "offen";
+      const label = state === "yes" ? "ja" : state === "no" ? "nein" : state === "partial" ? "teilw." : state === "pending" ? "bald" : "offen";
       const fallback = state === "yes"
         ? "Auf den gesichteten Anbieterseiten beschrieben."
         : state === "no"
           ? "Der Anbieter beschreibt, dass es das nicht gibt."
-          : "Auf den gesichteten Seiten nicht gefunden. Das ist kein Beleg, dass die Funktion fehlt.";
+          : state === "partial"
+            ? "Der Anbieter bestätigt nur einen Teil."
+            : state === "pending"
+              ? "Angekündigt, heute noch nicht verfügbar."
+              : "Auf den gesichteten Seiten nicht gefunden. Das ist kein Beleg, dass die Funktion fehlt.";
       const note = area.notes[offer.id + ":" + feature[0]] || fallback;
-      return `<td class="${state === "yes" ? "yes" : state === "no" ? "no" : "open"}" title="${escapeHtml(note)}">${label}</td>`;
+      const css = state === "yes" || state === "no" || state === "partial" || state === "pending" ? state : "open";
+      return `<td class="${css}" title="${escapeHtml(note)}">${label}</td>`;
     }).join("");
     return `<tr class="${offer.points ? "stay" : "zero"}"><td>${offer.place}. ${escapeHtml(offer.name)}</td><td>${offer.points} von ${selected.length}</td>${cells}</tr>`;
   }).join("");
