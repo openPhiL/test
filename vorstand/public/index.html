@@ -108,7 +108,7 @@
 
   <div class="note">
     <strong>Erster Schritt sind die Ranglisten.</strong>
-    Kasse, Geschäftsstelle und IT haken an, was sie wollen, und geben jedem Block ein Gewicht. Die Gesamtliste zählt diese Gewichte zusammen. Abgewähltes zählt nicht mit. Niemand fällt heraus. Alle siebzehn geprüften Angebote stehen in jeder Rangliste. Die Blöcke folgen der Liste der notwendigen Funktionen, Stand 27. November 2026. Die Bestandsmeldung an den Verband ist darin der schwerste Block. Belege der einzelnen Zellen: 16. Oktober 2026, ergänzt am 27. November 2026, öffentliche Anbieterangaben. Anbieterantworten bisher: Ledenboek, DigitalMembers und Orgo am 28. November 2026, VereinsCloud am 29. November 2026. Noch ohne eigenes Testkonto.
+    Kasse, Geschäftsstelle und IT haken an, was sie wollen, und geben jedem Block ein Gewicht. Die Gesamtliste zählt diese Gewichte zusammen. Abgewähltes zählt nicht mit. Niemand fällt heraus. Alle siebzehn geprüften Angebote stehen in jeder Rangliste. Die Blöcke folgen der Liste der notwendigen Funktionen, Stand 27. November 2026. Die Bestandsmeldung an den Verband ist darin der schwerste Block. Belege der einzelnen Zellen: 16. Oktober 2026, ergänzt am 27. November 2026, öffentliche Anbieterangaben. Anbieterantworten bisher: Ledenboek, DigitalMembers und Orgo am 28. November 2026, VereinsCloud und SEWOBE am 29. November 2026. Noch ohne eigenes Testkonto.
   </div>
 
   <h2>Erster Schritt: Ranglisten</h2>
@@ -141,6 +141,12 @@
         <td>29.11.2026</td>
         <td>2 Tage</td>
         <td>Kurze Antwort, die 57 Fragen bleiben unbeantwortet. Sie schreiben, dass die VereinsCloud viele Anforderungen abdeckt, ohne einzelne Punkte zu bestätigen. Die Anforderungen zum Support können sie nicht erfüllen, weil sie die VereinsCloud nicht in Vollzeit betreiben.</td>
+      </tr>
+      <tr>
+        <td>SEWOBE</td>
+        <td>29.11.2026</td>
+        <td>2 Tage</td>
+        <td>Antwortet in der Mail auf die meisten Fragen, oft in einem Satz. Mehrere Punkte sollen noch geklärt werden, darunter Bestandsmeldung, Webhooks und OpenAPI. Die Übungsleiterpauschale gibt es aktuell nicht. Die API liest zum Ausstieg nicht alle Felder. Die Frage zum halben Beitrag nach dem 30. Juni bleibt ohne Antwort.</td>
       </tr>
     </tbody>
   </table>
@@ -231,7 +237,7 @@ const AREAS = [
       mandat: ["webling", "sewobe", "ledenboek", "kurabu", "vereinonline", "bundaris", "campai", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "netxp"],
       eltern: ["ledenboek", "webling", "sewobe", "clubway", "netxp"],
       datei: ["easyverein", "webling", "sewobe", "vereinonline", "bundaris", "kurabu", "ledenboek", "clubway", "vereinscloud", "vereinster", "clubdesk"],
-      format08: ["ledenboek", "easyverein", "bundaris"],
+      format08: ["sewobe", "ledenboek", "easyverein", "bundaris"],
       folge: ["ledenboek", "bundaris"],
       einmal: ["ledenboek", "webling", "meinverein", "sportmember"],
       sammel: ["ledenboek", "easyverein", "webling", "sewobe", "vereinonline", "clubway", "vereinster", "meinverein", "netxp"],
@@ -239,12 +245,12 @@ const AREAS = [
       rueck: ["ledenboek", "sewobe", "kurabu", "easyverein", "campai", "netxp"],
       gebuehr: ["ledenboek", "sewobe", "campai", "kurabu"],
       auszug: ["digitalmembers", "webling", "bundaris", "sewobe", "kurabu", "ledenboek", "vereinonline", "clubway", "meinverein", "clubdesk", "netxp"],
-      familie: ["bundaris"],
+      familie: ["sewobe", "bundaris"],
       pruefung: ["ledenboek", "bundaris", "sewobe"],
       vorab: ["ledenboek", "bundaris", "vereinonline", "meinverein"],
       rechnung: ["digitalmembers", "ledenboek", "easyverein", "webling", "campai", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "meinverein", "clubdesk", "netxp"],
-      dauerauftrag: ["ledenboek"],
-      mahnsperre: ["ledenboek"]
+      dauerauftrag: ["sewobe", "ledenboek"],
+      mahnsperre: ["sewobe", "ledenboek"]
     },
     no: {
       glaeubiger: ["orgo"],
@@ -257,7 +263,7 @@ const AREAS = [
     partial: {
       mandat: ["orgo"],
       folge: ["orgo"],
-      vorab: ["orgo"],
+      vorab: ["orgo", "sewobe"],
       familie: ["ledenboek"]
     },
     pending: {
@@ -278,7 +284,13 @@ const AREAS = [
     },
     notes: {
       "bundaris:glaeubiger": "pain.008 setzt die Gläubiger-ID voraus. Ein eigenes Eingabefeld ist auf der Funktionsseite nicht beschrieben.",
-      "sewobe:format08": "Die Hilfe nennt für deutsche Konten noch pain.008.001.02, nicht .001.08.",
+      "sewobe:format08": "Antwort am 29.11.2026: Die neue Pain wird bereitgestellt. Die Hilfe nannte zuvor noch pain.008.001.02.",
+      "sewobe:folge": "Antwort am 29.11.2026: Das Thema Erst- und Folgelastschrift gebe es eigentlich so nicht mehr, soweit dem Antwortenden bekannt. Das ist keine feste Zusage.",
+      "sewobe:einmal": "Antwort am 29.11.2026: Lastschriften werden aufgrund von Rechnungen erzeugt. Ob Einmal und wiederkehrend unterschieden werden, sagt die Antwort nicht.",
+      "sewobe:familie": "Antwort am 29.11.2026: Batchbooking wird bereitgestellt, der Sammler wird danach aufgelöst und den Personen zugeordnet.",
+      "sewobe:vorab": "Antwort am 29.11.2026: Teilweise. Die Vorankündigung ist die Mail mit der Rechnung. Eine Frist in Tagen nennt die Antwort nicht.",
+      "sewobe:dauerauftrag": "Antwort am 29.11.2026: Diese Mitglieder sind Überweiser. Die Automatik muss einmal aktiviert werden.",
+      "sewobe:mahnsperre": "Antwort am 29.11.2026: Mahnungen kann man manuell aussetzen.",
       "vereinonline:folge": "Der Anbieter schreibt, Lastschriften werden immer als erstmalig gekennzeichnet.",
       "ledenboek:glaeubiger": "Antwort am 28.11.2026: Die Gläubiger-ID wird einmal hinterlegt und steht in jeder SEPA-Datei. Bei Mollie zieht Mollie mit der eigenen Gläubiger-ID ein.",
       "ledenboek:datei": "Antwort am 28.11.2026: Die SEPA-Datei wird auf Anfrage freigeschaltet. Standard ist Mollie, das einzieht und 2 Prozent je Zahlung berechnet, dazu die Gebühren von Mollie.",
@@ -414,10 +426,15 @@ const AREAS = [
     yes: {
       adress: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
       austritt: ["ledenboek", "easyverein", "vereinster", "meinverein", "netxp"],
-      ehrung: ["ledenboek", "easyverein", "vereinster"],
+      ehrung: ["sewobe", "ledenboek", "easyverein", "vereinster"],
       funktion: ["ledenboek", "campai", "sewobe", "vereinster"]
     },
+    partial: {
+      austritt: ["sewobe"]
+    },
     notes: {
+      "sewobe:austritt": "Antwort am 29.11.2026: Teilweise. Eintritt und Austritt werden geführt. Ein ausgetretenes Mitglied ist nach ihrer Antwort eigentlich nicht mehr im Bestand.",
+      "sewobe:ehrung": "Antwort am 29.11.2026: Ja, Ehrungen werden geführt.",
       "ledenboek:austritt": "Antwort am 28.11.2026: Ein ausgetretenes Mitglied bleibt im Bestand und kommt nicht mehr in den Beitragslauf.",
       "ledenboek:ehrung": "Antwort am 28.11.2026: Ehrungen stehen auf der Mitgliederkarte mit Bezeichnung, Datum und Bemerkung. Eine Jahresliste gibt es mit Export nach Excel. Nach der Mail ergänzt.",
       "ledenboek:funktion": "Antwort am 28.11.2026: Funktionen wie Vorstand gelten für den ganzen Verein. Übungsleiter oder Abteilungsleitung hängen an einer Gruppe.",
@@ -458,6 +475,7 @@ const AREAS = [
       "meinverein:verband": "A- und B-Meldungen als Excel oder XML. Der Badische Sportbund ist nicht namentlich genannt.",
       "netxp:verband": "Assistent für die DOSB- und LSB-Bestandsmeldung, Datei ja.dat. Der Badische Sportbund ist nicht namentlich genannt.",
       "clubdesk:verband": "Belegt ist eine Schnittstelle zu nuLiga. Eine Bestandsmeldung an den LSB oder DOSB ist nicht belegt.",
+      "sewobe:verband": "Antwort am 29.11.2026: Sollte klappen, kann aber noch geklärt werden. Das ist keine Bestätigung.",
       "orgo:verband": "Antwort am 28.11.2026: Eine fertige Meldung für Landessportbünde bieten sie nicht an.",
       "digitalmembers:verband": "Antwort am 28.11.2026: Die Bestandsmeldung an den Badischen Sportbund passt heute nicht. Ob eine Datei für einen anderen Verband existiert, sagt die Antwort nicht.",
       "ledenboek:verband": "Antwort am 28.11.2026: Teilweise. Bestandsmeldung mit A- und B-Zahlen, Download als XML nach der DOSB-Schnittstelle und als Excel. Eine Person in zwei Abteilungen mit demselben Fachverband zählt einmal. Mit dem Badischen Sportbund ist die Datei noch nicht erprobt, einen anderen Landessportbund beliefern sie bisher nicht."
@@ -477,14 +495,19 @@ const AREAS = [
     yes: {
       pauschale: ["kurabu", "campai"],
       zeit: ["ledenboek", "kurabu", "campai", "sewobe"],
-      kurse: ["ledenboek", "campai", "clubway", "vereinonline"],
+      kurse: ["sewobe", "ledenboek", "campai", "clubway", "vereinonline"],
       halle: ["ledenboek", "sewobe"],
       gruppen: ["ledenboek", "sewobe", "sportmember", "kurabu"]
     },
     partial: {
       pauschale: ["ledenboek"]
     },
+    no: {
+      pauschale: ["sewobe"]
+    },
     notes: {
+      "sewobe:pauschale": "Antwort am 29.11.2026: Aktuell nein.",
+      "sewobe:kurse": "Antwort am 29.11.2026: Kurse lassen sich abbilden.",
       "orgo:pauschale": "Antwort am 28.11.2026: Die Übungsleiterpauschale wird als wichtiger Punkt genannt. Ob Orgo sie abbildet, sagt die Antwort nicht.",
       "orgo:halle": "Antwort am 28.11.2026: Die Hallenbelegung wird als wichtiger Punkt genannt. Ob Orgo sie abbildet, sagt die Antwort nicht.",
       "digitalmembers:pauschale": "Antwort am 28.11.2026: Die Übungsleiterpauschale nach deutschem Steuerrecht passt heute nicht. Ob eine andere Abrechnung existiert, sagt die Antwort nicht.",
@@ -517,7 +540,7 @@ const AREAS = [
       ["email", "E-Mail an einzelne oder an alle"]
     ],
     yes: {
-      brief: ["ledenboek", "netxp", "vereinster", "meinverein"],
+      brief: ["sewobe", "ledenboek", "netxp", "vereinster", "meinverein"],
       email: ["ledenboek", "easyverein", "webling", "campai", "sewobe", "meinverein", "netxp", "clubway", "vereinster", "vereinonline"]
     },
     notes: {
@@ -529,6 +552,7 @@ const AREAS = [
       "meinverein:email": "E-Mails aus der Vereinsverwaltung an einzelne Kontakte oder Gruppen, auch Vorabankündigungen.",
       "easyverein:email": "Geburtstage und Dokumente lassen sich per E-Mail versenden.",
       "webling:email": "E-Mailversand ist beschrieben. Im kostenlosen Tarif bis 50 Adressen ist er nicht enthalten.",
+      "sewobe:brief": "Antwort am 29.11.2026: Serienbrief als PDF und als Word-Datei.",
       "sewobe:email": "Ein Newsletter ist genannt. Ein Serienbrief ist auf den gesichteten Seiten nicht belegt.",
       "clubway:email": "Nachrichten an Mitglieder sind beschrieben."
     }
@@ -544,7 +568,7 @@ const AREAS = [
     ],
     yes: {
       antrag: ["ledenboek", "easyverein", "webling", "campai", "sewobe", "vereinonline", "meinverein", "clubdesk", "vereinscloud", "vereinster", "netxp"],
-      signatur: ["ledenboek", "campai"],
+      signatur: ["sewobe", "ledenboek", "campai"],
       selbst: ["ledenboek", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"]
     },
     pending: {
@@ -552,6 +576,7 @@ const AREAS = [
     },
     notes: {
       "ledenboek:antrag": "Antwort am 28.11.2026: Das Formular bindet man mit einem Code auf der eigenen Website ein. Auf Wunsch wird der Antrag erst nach Freigabe zur Mitgliedschaft.",
+      "sewobe:signatur": "Antwort am 29.11.2026: Ja, die Unterschrift wird mitgeloggt.",
       "digitalmembers:signatur": "Antwort am 28.11.2026: Mandate können sie noch nicht. Eine digitale Unterschrift zum SEPA-Mandat gibt es damit heute nicht.",
       "ledenboek:signatur": "Antwort am 28.11.2026: Bei der SEPA-Datei unterschreibt das Mitglied das Mandat digital über einen Link. Gespeichert werden Referenz, Zeitpunkt und Wortlaut. Bei Mollie stimmt der Antragsteller im Formular zu.",
       "ledenboek:selbst": "Antwort am 28.11.2026: Die Adresse ändert das Mitglied im Portal sofort, über das Formular auf der Website erst nach Freigabe. Für eine neue Bankverbindung unterschreibt es online ein neues Mandat.",
@@ -582,11 +607,17 @@ const AREAS = [
     ],
     yes: {
       mitglieder: ["ledenboek", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "kurabu", "bundaris", "vereinscloud", "vereinster", "netxp", "meinverein"],
-      ehrung: ["ledenboek", "easyverein", "vereinster"],
-      geburtstag: ["ledenboek", "easyverein"],
+      ehrung: ["sewobe", "ledenboek", "easyverein", "vereinster"],
+      geburtstag: ["sewobe", "ledenboek", "easyverein"],
       statistik: ["ledenboek", "vereinscloud"]
     },
+    partial: {
+      statistik: ["sewobe"]
+    },
     notes: {
+      "sewobe:ehrung": "Antwort am 29.11.2026: Ja, die Ehrungsliste ist konfigurierbar.",
+      "sewobe:geburtstag": "Antwort am 29.11.2026: Ja, es gibt die Liste der runden Geburtstage.",
+      "sewobe:statistik": "Antwort am 29.11.2026: Teilweise. Konfigurierbar nach Altersgruppen. Den Verlauf der Mitgliederzahl nennt die Antwort nicht.",
       "ledenboek:ehrung": "Antwort am 28.11.2026: Unter Jubiläen und Geburtstage wählt man ein Jahr und sieht 10, 25, 40, 50 Jahre oder länger, mit Export nach Excel. Nach der Mail ergänzt.",
       "ledenboek:geburtstag": "Antwort am 28.11.2026: Auf derselben Seite stehen die runden Geburtstage des gewählten Jahres. Nach der Mail ergänzt.",
       "ledenboek:statistik": "Antwort am 28.11.2026: Verlauf der Mitgliederzahl über die Jahre und die Altersstruktur. Die Altersstruktur wurde nach der Mail ergänzt.",
@@ -612,7 +643,7 @@ const AREAS = [
       rollen: ["ledenboek", "orgo", "easyverein", "webling", "campai", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
       sparte: ["easyverein", "sewobe", "kurabu", "vereinscloud"],
       portal: ["ledenboek", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
-      lesen: ["ledenboek", "orgo", "easyverein", "digitalmembers", "kurabu", "clubway"]
+      lesen: ["sewobe", "ledenboek", "orgo", "easyverein", "digitalmembers", "kurabu", "clubway"]
     },
     no: {
       lesen: ["campai"]
@@ -628,6 +659,7 @@ const AREAS = [
       "kurabu:sparte": "Das Rechtemanagement legt fest, welche Abteilungen eine Rolle sieht und bearbeitet.",
       "digitalmembers:portal": "Mitglieder schlagen Änderungen vor. Sie gehen erst nach Freigabe live.",
       "easyverein:lesen": "Ein API-Schlüssel erbt die Rechte seiner Administratorgruppe. Eine nur lesende Gruppe ergibt einen nur lesenden Schlüssel.",
+      "sewobe:lesen": "Antwort am 29.11.2026: Ein API-Schlüssel, der nur liest, ist möglich.",
       "campai:lesen": "Die Entwicklerseite schreibt, die API stellt alle Funktionen ohne Einschränkung bereit.",
       "bundaris:rollen": "Beschrieben sind Funktionen und, für größere Organisationen, Sub-Mandanten. Eine feine Abteilungsrolle steht auf der Sportseite nicht.",
       "clubway:lesen": "Der API-Schlüssel folgt der Rolle. Die Sichtbarkeit einzelner Felder lässt sich einschränken.",
@@ -681,8 +713,8 @@ const AREAS = [
       gleichzeitig: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
       app: ["easyverein", "campai", "kurabu", "clubway", "vereinscloud", "meinverein", "sportmember", "sewobe"],
       anwesenheit: ["ledenboek", "sewobe", "clubway", "sportmember"],
-      buchung: ["ledenboek", "campai", "clubway", "vereinonline", "vereinscloud", "sportmember"],
-      karte: ["digitalmembers", "ledenboek", "sportmember", "orgo"]
+      buchung: ["sewobe", "ledenboek", "campai", "clubway", "vereinonline", "vereinscloud", "sportmember"],
+      karte: ["sewobe", "digitalmembers", "ledenboek", "sportmember", "orgo"]
     },
     no: {
       app: ["webling"]
@@ -694,6 +726,8 @@ const AREAS = [
       "ledenboek:app": "Antwort am 28.11.2026: Die App für iPhone und Android ist bei Apple und Google eingereicht und wartet auf die Freigabe. Bis dahin läuft alles im Browser auf dem Smartphone.",
       "ledenboek:anwesenheit": "Antwort am 28.11.2026: Der Übungsleiter hakt die Anwesenheit am eigenen Smartphone ab. Nach der Mail ergänzt.",
       "ledenboek:buchung": "Antwort am 28.11.2026: Kurse und Plätze buchen Mitglieder online, die Buchung steht sofort beim Verein.",
+      "sewobe:buchung": "Antwort am 29.11.2026: Ja, ein Mitglied bucht online, die Geschäftsstelle sieht die Buchung.",
+      "sewobe:karte": "Antwort am 29.11.2026: Ja, mit Einbindung von PayPal oder Stripe.",
       "digitalmembers:karte": "Antwort am 28.11.2026: Zahlungen per Kreditkarte und TWINT. PayPal ist in der Antwort nicht genannt.",
       "ledenboek:karte": "Antwort am 28.11.2026: Über Mollie, Kreditkarte und PayPal, wenn PayPal im Mollie-Konto aktiv ist. Mollie zahlt auf das Vereinskonto aus. Es gelten die 2 Prozent.",
       "webling:app": "Webling nennt die Arbeit im Browser und ausdrücklich keine eigene App.",
@@ -741,7 +775,8 @@ const AREAS = [
       "webling:staffel": "Abrechnung nach Adressen, nicht nach Benutzern.",
       "campai:staffel": "Der Einstieg ist nach Mitgliederzahl gestaffelt.",
       "sewobe:staffel": "Der BASIC-Tarif nennt einen Preis bis 1.000 Mitglieder, darüber eigene Editionen.",
-      "sewobe:modul": "Die Buchhaltung und die Zeiterfassung sind kostenpflichtige Zusatzmodule.",
+      "sewobe:inklusive": "Antwort am 29.11.2026: Für Events braucht es die Pro-Lösung. Die Preise stehen unter sewobe.de/vereinssoftware/preise-fuer-den-vereinsmanager. Eine Summe für 1400 Mitglieder über vier Jahre nennt die Antwort nicht.",
+      "sewobe:modul": "Die Buchhaltung und die Zeiterfassung sind kostenpflichtige Zusatzmodule. Antwort am 29.11.2026: Events brauchen die Pro-Lösung.",
       "meinverein:staffel": "Vier Stufen nach Mitgliederzahl. Beitragswesen, Banking und App stecken in allen Stufen.",
       "meinverein:inklusive": "Der Unterschied der Stufen liegt in der Rechteverwaltung, nicht in SEPA oder der App.",
       "clubdesk:staffel": "Dauerhaft kostenlos bis 50 Mitglieder, danach ein Monatspreis. SEPA erst in den Bezahlversionen.",
@@ -772,6 +807,12 @@ const AREAS = [
     no: {
       mandat: ["orgo"]
     },
+    partial: {
+      historie: ["sewobe"],
+      mandat: ["sewobe"],
+      posten: ["sewobe"],
+      notiz: ["sewobe"]
+    },
     notes: {
       "ledenboek:historie": "Antwort am 28.11.2026: Der Import liest Excel oder CSV, auch mit deutschen Spaltennamen wie Eintritt und Austritt. Abteilungen werden Gruppen. Vereinsfunktionen kommen als Rollen ohne Rechte mit. Nach der Mail ergänzt.",
       "orgo:mandat": "Antwort am 28.11.2026: Die bestehenden ProWinner-Mandate lassen sich nicht unverändert übernehmen. Die Mitglieder müssten neue Mandate erteilen.",
@@ -779,6 +820,10 @@ const AREAS = [
       "ledenboek:mandat": "Antwort am 28.11.2026: Mandatsreferenz, Datum der Unterschrift und die Art des Mandats kommen mit. Die Art wurde nach der Mail ergänzt.",
       "ledenboek:posten": "Antwort am 28.11.2026: Offene Posten aus Excel oder CSV werden offene Rechnungen, ohne Mail, danach kann man mahnen oder einziehen. Nach der Mail ergänzt.",
       "ledenboek:notiz": "Antwort am 28.11.2026: Notizen, Ehrungen und Vermerke kommen als eigene Felder mit. Eine Sonderkündigung ist in der Antwort nicht eigens genannt.",
+      "sewobe:historie": "Antwort am 29.11.2026: Teilweise. Hängt davon ab, was angeliefert wird. Üblicherweise retten sie alles Notwendige.",
+      "sewobe:mandat": "Antwort am 29.11.2026: Teilweise. Mandatsreferenz und Datum können übernommen werden. Was mit der Art des Mandats gemeint ist, fragen sie zurück.",
+      "sewobe:posten": "Antwort am 29.11.2026: Teilweise. Offene Posten kann man versuchen sinnvoll zu übertragen. Eine Zusage ist das nicht.",
+      "sewobe:notiz": "Antwort am 29.11.2026: Teilweise. Wenn es strukturiert angeliefert wird, kann es übernommen werden.",
       "netxp:historie": "Der Import von Mitgliedern als CSV ist beschrieben und als Einrichtung kostenlos angeboten. Ein verlustfreier Satz aus ProWinner mit Historie ist nicht belegt.",
       "easyverein:mandat": "Ob Mandatsreferenz und Datum aus einem Fremdbestand erhalten bleiben, steht auf den gesichteten Seiten nicht."
     }
@@ -792,8 +837,8 @@ const AREAS = [
       ["betreiber", "Rechenzentrumsbetreiber genannt"]
     ],
     yes: {
-      standort: ["ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "vereinonline", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
-      betreiber: ["ledenboek", "digitalmembers", "vereinonline", "clubway", "vereinster", "meinverein", "sportmember"]
+      standort: ["sewobe", "ledenboek", "orgo", "easyverein", "webling", "campai", "digitalmembers", "vereinonline", "bundaris", "clubway", "vereinscloud", "vereinster", "meinverein", "clubdesk", "sportmember", "netxp"],
+      betreiber: ["sewobe", "ledenboek", "digitalmembers", "vereinonline", "clubway", "vereinster", "meinverein", "sportmember"]
     },
     notes: {
       "ledenboek:betreiber": "Server bei Hetzner in Deutschland.",
@@ -804,7 +849,8 @@ const AREAS = [
       "digitalmembers:betreiber": "Kubernetes bei Hetzner in Deutschland. Dediziertes Hosting in der Schweiz bietet der Anbieter nicht an.",
       "vereinonline:betreiber": "Hosting in Deutschland bei Ionos.",
       "bundaris:standort": "Daten in deutschen Rechenzentren. Der Betreiber ist nicht genannt.",
-      "sewobe:standort": "Deutscher Anbieter. Serverstandort und Betreiber stehen auf den gesichteten Seiten nicht.",
+      "sewobe:standort": "Antwort am 29.11.2026: Mitglieder, SEPA-Mandate und Belege liegen in Deutschland.",
+      "sewobe:betreiber": "Antwort am 29.11.2026: Das Rechenzentrum betreibt IONOS. Ob das im Auftragsverarbeitungsvertrag steht, sagt die Antwort nicht.",
       "kurabu:standort": "Deutscher Anbieter. Serverstandort und Betreiber stehen auf den gesichteten Seiten nicht.",
       "clubway:betreiber": "Server bei AWS in Frankfurt. Die Firma ist Taikala Oy in Finnland, der Kontakt sitzt in Aachen.",
       "vereinscloud:standort": "Hosting in Deutschland. Der Betreiber des Rechenzentrums ist nicht genannt.",
@@ -832,7 +878,7 @@ const AREAS = [
       anhaenge: ["ledenboek", "webling", "campai", "digitalmembers", "kurabu"]
     },
     no: {
-      api: ["meinverein"]
+      api: ["meinverein", "sewobe"]
     },
     notes: {
       "ledenboek:mitglieder": "Eine Sicherungsdatei des ganzen Vereins, inklusive Anhänge.",
@@ -844,6 +890,8 @@ const AREAS = [
       "campai:anhaenge": "Belege lassen sich aus der Belegübersicht als Datei exportieren.",
       "digitalmembers:api": "Die Mitgliederliste liegt am Endpunkt /v2/member/. Der Schlüssel legt fest, welche Bereiche er sieht.",
       "digitalmembers:anhaenge": "Alle Daten, auch Belege, sind über die API als JSON, Excel oder PDF erreichbar. Ein einzelnes Sicherungspaket ist nicht beschrieben.",
+      "sewobe:api": "Antwort am 29.11.2026: Die API kommt nicht an alle Felder. Ein SQL-Dump enthält mehr Daten.",
+      "sewobe:anhaenge": "Antwort am 29.11.2026: Müsste geklärt werden. Die Antwort fragt, welcher Export gemeint ist.",
       "sewobe:mitglieder": "Belegt ist der Export von Auswertungen als CSV oder XML.",
       "sewobe:buchhaltung": "Die Produktseite nennt Buchhaltung und DATEV.",
       "vereinonline:api": "Die API kann Mitglieder lesen. Ein Datei-Export der ganzen Mitgliederliste am Vertragsende ist nicht belegt.",
@@ -896,7 +944,7 @@ const AREAS = [
       mcp: ["ledenboek", "orgo"],
       nocode: ["orgo", "webling", "digitalmembers", "vereinonline", "bundaris"],
       rechte: ["ledenboek", "orgo", "easyverein", "digitalmembers", "vereinonline", "kurabu", "clubway"],
-      sandbox: ["ledenboek", "webling"]
+      sandbox: ["sewobe", "ledenboek", "webling"]
     },
     no: {
       doku: ["meinverein"],
@@ -909,10 +957,22 @@ const AREAS = [
       rechte: ["meinverein", "campai"],
       sandbox: ["meinverein"]
     },
+    partial: {
+      nocode: ["sewobe"]
+    },
+    pending: {
+      mcp: ["sewobe"]
+    },
     notes: {
       "ledenboek:webhooks": "Antwort am 28.11.2026: Signierte Webhooks bei Eintritt, Änderung, Austritt, neuer Rechnung, Zahlung und überfälliger Rechnung. developers.mitgliederbuch.de/de/webhooks.",
       "ledenboek:nocode": "Antwort am 28.11.2026: Eine fertige Verbindung zu n8n oder Zapier gibt es nicht. Mit der REST-API und den Webhooks bindet man Ledenboek dort direkt an. Für WordPress gibt es Einbettungscodes, aber kein Plugin.",
-      "sewobe:doku": "Eine REST-API ist beschrieben. Die Endpoint-Liste gibt es nur auf Anfrage beim Anbieter.",
+      "sewobe:doku": "Antwort am 29.11.2026: Die Dokumentation wird zugesendet. Dass sie ohne Kundenlogin lesbar ist, sagt die Antwort nicht.",
+      "sewobe:webhooks": "Antwort am 29.11.2026: Die Frage müsste weitergeleitet werden.",
+      "sewobe:spec": "Antwort am 29.11.2026: Muss noch geklärt werden.",
+      "sewobe:mcp": "Antwort am 29.11.2026: Sie arbeiten an solchen Themen, Datenschutz zuerst. Eine fertige Anbindung gibt es damit noch nicht.",
+      "sewobe:nocode": "Antwort am 29.11.2026: Teilweise. n8n und Zapier gibt es bisher nicht. Ein Plugin gibt es für das Eventmodul.",
+      "sewobe:rechte": "Antwort am 29.11.2026: Kann noch geklärt werden. Ein nur lesender Schlüssel ist an anderer Stelle als möglich genannt.",
+      "sewobe:sandbox": "Antwort am 29.11.2026: Eine Testumgebung kann man buchen, wenn man sie braucht.",
       "sewobe:lesen": "Beschrieben ist das Auslesen mitgliedsbezogener Daten für Portale und Apps.",
       "sewobe:schreiben": "Beschrieben ist die automatisierte Anlage von Kontakten und Beitragspositionen.",
       "easyverein:doku": "Die Dokumentationsadresse ist öffentlich erreichbar. API-Schlüssel laufen nach 30 Tagen ab und lassen sich ab Tag 15 erneuern.",
@@ -967,7 +1027,7 @@ const AREAS = [
       zeiten: ["easyverein", "sewobe", "ledenboek", "netxp"],
       mail: ["easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "ledenboek", "orgo", "clubway", "vereinster", "meinverein", "netxp"],
       hilfe: ["ledenboek", "easyverein", "webling", "campai", "digitalmembers", "sewobe", "vereinonline", "kurabu", "bundaris", "clubway", "vereinscloud", "vereinster", "clubdesk", "sportmember", "netxp"],
-      antwort: ["easyverein", "kurabu", "bundaris", "ledenboek", "netxp"],
+      antwort: ["sewobe", "easyverein", "kurabu", "bundaris", "ledenboek", "netxp"],
       schulung: ["sewobe", "ledenboek", "netxp"]
     },
     no: {
@@ -995,6 +1055,7 @@ const AREAS = [
       "campai:mail": "support@campai.com, dazu eine Community mit Dokumentation.",
       "easyverein:telefon": "Telefon, E-Mail und Chat. Montag bis Donnerstag 8 bis 16 Uhr, Freitag 8 bis 14 Uhr.",
       "easyverein:antwort": "Innerhalb der Geschäftszeiten lag die genannte durchschnittliche Antwortzeit unter 1 Stunde und 9 Minuten.",
+      "sewobe:antwort": "Antwort am 29.11.2026: Ticketsystem. Die erste Reaktion kommt zumeist innerhalb weniger Minuten.",
       "sewobe:telefon": "Telefon Montag bis Freitag 8:30 bis 12 Uhr und 13 bis 17:30 Uhr, dazu ein Serviceportal.",
       "sewobe:schulung": "Einführungsschulung vor Ort, in Augsburg oder per TeamViewer und Telefon.",
       "vereinonline:telefon": "Es gibt einen Telefon-Rückruf und eine E-Mail-Anfrage. Eine Hotline mit Uhrzeit ist nicht veröffentlicht. Umfassende Hilfe ist als kostenpflichtiger Dienst genannt.",
